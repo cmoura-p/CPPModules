@@ -1,0 +1,52 @@
+Bem-vindo aos anos 80 e sua tecnologia inacreditável!
+Escreva um programa que se comporte como um software de
+lista telefônica de baixa qualidade.
+
+Você precisa implementar duas classes:
+• Lista Telefônica
+	◦ Contém um array de contatos.
+	◦ Pode armazenar no máximo 8 contatos.
+	  Se o usuário tentar adicionar um 9º contato,
+	  substitua o mais antigo pelo novo.
+	◦ Observe que a alocação dinâmica é proibida.
+
+• Contato
+	◦ Representa um contato da lista telefônica.
+
+No seu código, a agenda telefônica deve ser instanciada como uma instância
+da classe Agenda. O mesmo vale para os contatos. Cada um deles deve ser
+instanciado como uma instância da classe Contato.
+Você é livre para projetar as classes como quiser,
+mas lembre-se de que tudo o que sempre será usado dentro de uma classe é privado
+e tudo o que pode ser usado fora de uma classe é público.
+Na inicialização do programa, a agenda telefônica está vazia
+e o usuário é solicitado a inserir um dos três comandos.
+O programa aceita apenas ADD, SEARCH e EXIT.
+
+• ADICIONAR: salvar um novo contato
+	◦ Se o usuário digitar este comando, será solicitado a inserir
+	  as informações do novo contato, um campo de cada vez.
+	  Após o preenchimento de todos os campos, adicione o contato à agenda.
+	◦ Os campos de contato são: nome, sobrenome, apelido, número de telefone
+	  e "segredo mais obscuro". Um contato salvo não pode ter campos vazios.
+
+• PESQUISAR: exibir um contato específico
+	◦ Exibir os contatos salvos como uma lista de 4 colunas:
+	  índice, nome, sobrenome e apelido.
+	◦ Cada coluna deve ter 10 caracteres de largura.
+	  Uma barra vertical ('|') as separa.
+	  O texto deve ser alinhado à direita.
+	  Se o texto for maior que a coluna, ele deve ser truncado
+	  e o último caractere exibível deve ser substituído por um ponto ('.').
+	◦ Em seguida, solicite novamente ao usuário o índice da entrada a ser exibida.
+	  Se o índice estiver fora da faixa ou incorreto, defina um comportamento
+	  relevante. Caso contrário, exiba as informações de contato,
+	  um campo por linha.
+
+• SAIR
+	◦ O programa fecha e os contatos são perdidos para sempre!
+
+• Qualquer outra entrada é ignorada.
+
+Assim que um comando é executado corretamente, o programa aguarda outro.
+Ele para quando o usuário digita EXIT.
