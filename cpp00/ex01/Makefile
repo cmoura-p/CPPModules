@@ -6,13 +6,14 @@
 #    By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/02 19:08:07 by cmoura-p          #+#    #+#              #
-#    Updated: 2025/09/02 00:15:24 by cmoura-p         ###   ########.fr        #
+#    Updated: 2025/09/06 10:26:07 by cmoura-p         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = phonebook
 
 COO = c++ -g
+#COOFLAGS = -Wall -Wextra -Werror
 COOFLAGS = -Wall -Wextra -Werror -std=c++98
 
 SRC = 	main.cpp \
