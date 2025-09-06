@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 13:38:44 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/09/02 00:28:27 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/09/06 11:19:44 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,15 +23,20 @@ bool PhoneBook::addContact()
 	std::string fn, ln, nn, phn, sct;
 
 	std::cout << "First name  : ";
-	std::getline(std::cin, fn);
+	if (!std::getline(std::cin, fn))
+		EOFexit();
 	std::cout << "Last name   : ";
-	std::getline(std::cin, ln);
+	if (!std::getline(std::cin, ln))
+		EOFexit();
 	std::cout << "Nickname    : ";
-	std::getline(std::cin, nn);
+	if (!std::getline(std::cin, nn))
+		EOFexit();
 	std::cout << "Phone number: ";
-	std::getline(std::cin, phn);
+	if (!std::getline(std::cin, phn))
+		EOFexit();
 	std::cout << "Dark secret : ";
-	std::getline(std::cin, sct);
+	if (!std::getline(std::cin, sct))
+		EOFexit();
 
 	if (fn.empty() || ln.empty() || nn.empty() || phn.empty() || sct.empty())
 	{
@@ -67,9 +72,9 @@ void PhoneBook::searchContacts() const
 	while (true)
 	{
 		std::string idx;
-		std::cout << "Choose an index for opening contact ";
+		std::cout << "Choose an index for opening contact: ";
 		if (!std::getline(std::cin, idx))
-			std::cout << "Invalid choice!" <<std::endl;
+			EOFexit();
 		else if (idx.empty())
 			std::cout << "Empty entry is not valid!\n";
 		else
