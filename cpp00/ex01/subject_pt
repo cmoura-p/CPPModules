@@ -50,3 +50,4 @@ O programa aceita apenas ADD, SEARCH e EXIT.
 
 Assim que um comando é executado corretamente, o programa aguarda outro.
 Ele para quando o usuário digita EXIT.
+.
