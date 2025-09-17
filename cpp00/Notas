@@ -1,0 +1,212 @@
+CPP00
+
+Esse eh o primeiro projeto de C++
+
+Referencia bibliografica https://www.cplusplus.com/reference
+
+Eh minha primeira experiencia em programacao orientada a objeto
+
+Analogia pratica
+	- imagine uma sacola (classe)
+	- essa sacola guarda insumos (atributos)
+	- tambem estao na sacola as acoes (metodos) que explicam o que fazer
+	  com os insumos
+	- isso da vida ao objeto
+	Uma sacola com farinha, leite e ovos acompanhados de uma receita.
+	O resultado eh o objeto bolo
+
+	Essa eh uma analogia que mostra quando tratamos de uma classe
+	que possui apenas um objeto.
+	Vamos usar a mesma analogia para mostrar uma classe que
+	resulta em mais de um objeto
+
+	- imagine uma caixa (classe)
+	- essa caixa guarda 2 informacoes (atributos): sabor e peso
+	- a caixa tambem guarda o que fazer (metodos) com as informacoes
+		void mostrarInfo()
+		{
+			std::cout << "Bolo sabor " << sabor << "pesa " << peso;
+		}
+
+		void venderBolo()
+		{
+			std::cout << "Vendemos " << sabor;
+		}
+	- aonde estao os objetos? "Nascem" quando instanciamos a classe
+		Bolo BoloChocolate("chocolate", 25);
+		Bolo BoloLaranja("laranja", 20);
+
+	- e assim podemos usa-los
+		BoloChocolate.mostrarInfo();
+		BoloLaranja.mostrarInfo();
+		BoloChocolate.venderBolo();
+
+Observacoes:
+- objetos nao ficam dentro das classes
+- objetos sao instanciados pelas classes
+- dentro das classes ficam os atributos e os metodos
+
+Detalhes do que estou aprendendo
+
+1. .hpp - arquivo header
+	em projetos orientados a objeto pode, e deve, haver varios .hpp
+
+2. .cpp - arquivo de codigo
+
+3. objeto
+	basicamente o objeto eh o resultado que se busca obter.
+	dentro de um grande projeto, onde ha um grande objetivo,
+	eh desejavel, pra chegar la, desenhar pequenos objetivos,
+	"quebrando" o projeto em varios objetos
+	pense em objetos literalmente como "coisas" ou "conceitos logicos"
+	(um objeto eh definido pela soma de seus atributos e acoes. Se
+	falamos apenas em atributos estamos falando de dados simples)
+
+4. classe
+	eh definida no .hpp
+	ela dah vida ao objeto ja que em seu corpo acontece a
+	criacao dos atributos (como se fosse a struct) do objeto
+	e tambem define os metodos que fazem parte da vida do objeto
+	(em geral classes tratam de objetos, e structs tratam de dados.
+	 classes bem estruturadas mantem os dados e o comportamento
+	 juntos. quando eh apenas sobre dados usamos struct)
+
+	sintaxe
+	class ClassEg
+	{
+	private:
+		std::string fone;
+		std::string nome;
+	public:
+		ClassEg();
+		~ClassEg();
+	};
+
+	Eh importante dizer que uma classe pode dar vida a varios objetos
+
+5. namespace
+	como o nome ja diz, eh apenas um "espaco de nome"
+	Eh muito parecido com classe mas na verdade serve para criar
+	"bibliotecas particulares", ou seja,
+	criamos atributos e funcoes dentro do namespace
+	mas utilizamos da seguinte forma:
+
+	criando:
+	namespace MinhaLib
+	{
+		int valor = 42;
+
+		void mostrar()
+		{
+			std::cout << "Valor = " << valor << std::endl;
+		}
+	}
+
+	usando:
+		MinhaLib::mostrar();
+
+	obs: pode haver mais de uma funcao mostrar()
+		 mas a ligacao esta acontecendo com "MinhaLib"
+
+6. :: (operador de resolucao de escopo)(scope resolution operator)
+	   serve para "dizer de onde vem algo"
+	   fazer a ligacao com a classe/namespace
+
+7. construtores e destrutores
+	Os construtores e destrutores sao metodos especiais que quando
+	definidos na classe sao executados automaticamente. Nao sendo obrigatorios
+	Eles sempre tem o nome da classe - ao destrutor se acrescenta ~ no inicio
+
+	O construtor serve para inicializar atributos
+	ClassEg::ClassEg() : fone("932316337"), nome("claudia")
+	{
+	}
+
+	Os destrutores sao chamados automaticamente pelo sistema
+	ClassEg::~ClassE()
+	{
+	}
+
+	No caso do nosso exemplo nossos atributos sao strings. Nesse caso o
+	construtor nao eh necessario pois a definicao de uma string em C++
+	utiliza a biblioteca string (std::string) que inicializa com nulo
+	suas variaveis (mal comparando seria um calloc em lugar de malloc)
+
+	Alem do nosso exemplo tambem tem outra maneira de usar o construtor
+		ClassEg::ClassEg()
+		{
+			this->fone = "932316337";
+			this->nome = "Claudia";
+		}
+atualizacao forcada
+8. this->
+	poderia ser chamado de ponteiro oculto
+	ele "disponibiliza" o atributo para as funcoes membro
+	Ele aponta para o objeto que chamou o metodo
+
+	Alem de ser uma das formas de inicializar o construtor
+	tambem pode ser usado quando ha ambiguidade de nomes
+	class Pessoa
+	{
+	private:
+		std::string nome;
+	public:
+		void setNome(std::string nome)
+		{
+			this->nome = nome;
+		}
+	};
+	O "nome" da esquerda = atributo, "nome" da direita = parâmetro
+	Sem o this->, o compilador usaria sempre o parâmetro local,
+	e o atributo da classe nunca seria modificado.
+
+	Quando uma classe eh instanciada, cada objeto cria sua
+	propria copia de atributos, sem o this-> ficaria confuso
+
+	Pessoa p1;
+	Pessoa p2;
+
+	p1.setNome("Maria");
+	p2.setNome("João");
+
+	A classe Pessoa instanciou os objetos p1 e p2
+	O metodo setNome eh o mesmo para guardar os nomes
+	Por que setNome utiliza o this-> os objetos p1 e p2 tem
+		o atributo "nome" com conteudos diferentes
+	No nosso primeiro exemplo, analogia pratica, nao usamos this->
+	nos atributos sabor nem peso porque nao ha ambiguidade entre os nomes
+
+9. metodo (funcao membro)
+	os metodos sao as "funcoes" que foram definidas na
+	classe e que servem para dar vida ao objeto.
+	Exemplos simples: incluir, excluir, mostar, calcular and so on
+
+10. const e &
+	o papel do const depende de onde ele eh aplicado
+	- na definicao dos atributos, [std::string nome;]
+		[const std::string nome] soh e usado quando o nome recebesse um valor no
+								 construtor para nunca ser alterado
+
+	- na passagem de parametros,
+		[void setInfo(std::string nome);]
+			No escopo do setInfo cria uma nova area com copia de nome
+			exemplo: passo "Claudia" para setInfo, vai haver duas "Claudia"s
+			(desperdicio, dependendo do projeto pode comprometer a performance)
+		[void setInfo(const std::string& nome);]
+			Passa o atributo por referencia NAO criando uma segunda area
+			porem const nao permite alteracao
+		[void setInfo(std::string& nome);]
+			Passa o atributo por referencia NAO criando uma segunda area
+			e permite a alteracao do conteudo
+
+	- na prototipagem de um metodo, [void printInfo() const;]
+		Isso garante que a funcao printInfo nao vai alterar nenhum
+		atributo da classe, se tentar da erro.
+
+Novidades mais avancadas
+- std::pair
+
+Outros alem do basico (C++11)
+stoi
+try
+catch
