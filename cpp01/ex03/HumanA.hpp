@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 15:29:54 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/09/17 18:43:22 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/09/18 11:56:00 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ private:
 
 public:
 	HumanA(const std::string &name, Weapon &weapon);
+	~HumanA();
 	void attack() const;
 };
 

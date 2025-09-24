@@ -184,8 +184,8 @@ atualizacao forcada
 
 10. const e &
 	o papel do const depende de onde ele eh aplicado
-	- na definicao dos atributos, [std::string nome;]
-		[const std::string nome] soh e usado quando o nome recebesse um valor no
+	- na definicao dos atributos da classe, [std::string nome;]
+		[const std::string nome] soh e usado quando o nome recebe um valor no
 								 construtor para nunca ser alterado
 
 	- na passagem de parametros,
@@ -203,6 +203,122 @@ atualizacao forcada
 	- na prototipagem de um metodo, [void printInfo() const;]
 		Isso garante que a funcao printInfo nao vai alterar nenhum
 		atributo da classe, se tentar da erro.
+
+	o papel do & eh o mesmo que em C, serve para derreferenciar algo, ou seja,
+	passa a referencia de onde o atributo se encontra e nao seu conteudo
+
+
+ANTES DE AVANCAR, vou deixar aqui um modelo estrutural de POO
+
+/projeto
+  ├── main.cpp
+  ├── Carro.hpp
+  ├── Carro.cpp
+  ├── Funcoes.hpp
+  ├── Funcoes.cpp
+
+----------------------------	carro.hpp
+#ifndef CARRO_HPP
+#define CARRO_HPP
+
+#include <string>
+
+class Carro {
+private:
+    std::string nome;
+    int velocidade;
+
+public:
+    // Construtor
+    Carro(std::string n);
+
+    // Métodos
+    void acelerar(int valor);
+    void frear(int valor);
+    std::string getNome() const;
+    int getVelocidade() const;
+};
+
+#endif
+
+-----------------------------	carro.cpp
+#include "Carro.hpp"
+#include <iostream>
+
+// Construtor
+Carro::Carro(std::string n) : nome(n), velocidade(0) {}
+
+// Métodos
+void Carro::acelerar(int valor) {
+    velocidade += valor;
+    std::cout << nome << " acelerou para " << velocidade << " km/h\n";
+}
+
+void Carro::frear(int valor) {
+    velocidade -= valor;
+    if (velocidade < 0) velocidade = 0;
+    std::cout << nome << " reduziu para " << velocidade << " km/h\n";
+}
+
+std::string Carro::getNome() const {
+    return nome;
+}
+
+int Carro::getVelocidade() const {
+    return velocidade;
+}
+
+----------------------------	funcoes.hpp
+#ifndef FUNCOES_HPP
+#define FUNCOES_HPP
+
+#include "Carro.hpp"
+
+// Cria um novo carro (retorna ponteiro)
+Carro* novoCarro(const std::string& nome);
+
+#endif
+
+----------------------------	funcoes.cpp
+#include "Funcoes.hpp"
+
+Carro* novoCarro(const std::string& nome) {
+    return new Carro(nome); // aloca dinamicamente
+}
+
+
+----------------------------	main.cpp
+#include "Carro.hpp"
+#include "Funcoes.hpp"
+#include <iostream>
+
+int main() {
+    // Criando carro diretamente
+    Carro c1("Fusca");
+    c1.acelerar(20);
+    c1.frear(5);
+
+    std::cout << "Velocidade final do " << c1.getNome()
+              << ": " << c1.getVelocidade() << " km/h\n\n";
+
+    // Criando carro através da função externa
+    Carro* c2 = novoCarro("Gol");
+    c2->acelerar(50);
+    c2->frear(30);
+
+    std::cout << "Velocidade final do " << c2->getNome()
+              << ": " << c2->getVelocidade() << " km/h\n";
+
+    // Libera memória que foi alocada com new
+    delete c2;
+
+    return 0;
+}
+
+
+
+
+
 
 Novidades mais avancadas
 - std::pair
