@@ -1,12 +1,22 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Account.cpp                                        :+:      :+:    :+:   */
+/*   Wepaon.cpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/06 14:08:29 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/09/06 14:08:30 by cmoura-p         ###   ########.fr       */
+/*   Created: 2025/09/17 15:29:09 by cmoura-p          #+#    #+#             */
+/*   Updated: 2025/09/24 15:44:34 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "Weapon.hpp"
+
+const std::string& Weapon::getType() {
+	return _type;
+}
+
+void Weapon::setType(std::string newType) {
+	_type = newType;
+}
 

@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 15:32:10 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/09/17 18:47:03 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/09/24 16:22:11 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,8 @@ private:
 
 public:
 	HumanB(const std::string &name);
-	void setWeapon(Weapon &newWeapon);
+	~HumanB();
+	void setWeapon(Weapon &weapon);
 	void attack() const;
 };
 #endif

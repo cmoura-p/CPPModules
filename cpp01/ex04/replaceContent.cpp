@@ -1,22 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Wepaon.cpp                                         :+:      :+:    :+:   */
+/*   replaceContent.cpp                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/17 15:29:09 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/09/17 20:51:48 by cmoura-p         ###   ########.fr       */
+/*   Created: 2025/09/24 19:22:40 by cmoura-p          #+#    #+#             */
+/*   Updated: 2025/09/24 19:26:18 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "Weapon.hpp"
+#include <iostream>
+#include <fstream>
+#include <string>
+#include "replaceContent.hpp"
 
-const std::string& Weapon::getType() {
-	return _Type;
-}
-
-void Weapon::setType(std::string newType) {
-	_Type = newType;
-}
 

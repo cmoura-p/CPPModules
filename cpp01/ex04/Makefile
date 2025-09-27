@@ -5,19 +5,17 @@
 #                                                     +:+ +:+         +:+      #
 #    By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2025/09/06 10:46:01 by cmoura-p          #+#    #+#              #
-#    Updated: 2025/09/06 14:26:59 by cmoura-p         ###   ########.fr        #
+#    Created: 2025/09/24 17:00:17 by cmoura-p          #+#    #+#              #
+#    Updated: 2025/09/24 17:00:20 by cmoura-p         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = phonebook
+NAME = main
 
 COO = c++ -g
 COOFLAGS = -Wall -Wextra -Werror -std=c++98
 
-SRC = 	tests.cpp \
-		Account.cpp
-
+SRC = 	main.cpp
 OBJ = $(SRC:.cpp=.o)
 
 RM = rm -f
