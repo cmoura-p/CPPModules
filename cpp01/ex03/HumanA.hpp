@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 15:29:54 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/09/27 16:10:21 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/09/27 19:57:49 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,12 +20,12 @@ class HumanA
 {
 private:
 	std::string _Name;
-	Weapon &_Weapon;
+	Weapon *_Weapon;
 
 public:
 	HumanA(const std::string &name, Weapon &weapon);
 	~HumanA();
-	void attack(void) const;
+	void attack() const;
 };
 
 #endif
