@@ -64,7 +64,7 @@ int main()
 	Como eu faco para imprimir todos os objetos do tipo "Carro"?
 
 	Tem que ser um arranjo manual e a sugestao que ele deu de std::vector com
-	emplace_back nao eh contemplado no c++98
+	emplace_back que nao eh contemplado no c++98
 
 	oh well, fiamos por aqui, por enquanto
 */

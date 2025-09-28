@@ -280,7 +280,7 @@ Carro* novoCarro(const std::string& nome);
 #endif
 
 ----------------------------	funcoes.cpp
-#include "Funcoes.hpp"
+#include "Utils.hpp"
 
 Carro* novoCarro(const std::string& nome) {
     return new Carro(nome); // aloca dinamicamente
@@ -289,7 +289,7 @@ Carro* novoCarro(const std::string& nome) {
 
 ----------------------------	main.cpp
 #include "Carro.hpp"
-#include "Funcoes.hpp"
+#include "Utils.hpp"
 #include <iostream>
 
 int main() {
