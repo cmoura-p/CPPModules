@@ -6,7 +6,7 @@
 #    By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/24 17:00:17 by cmoura-p          #+#    #+#              #
-#    Updated: 2025/09/24 17:00:20 by cmoura-p         ###   ########.fr        #
+#    Updated: 2025/09/28 18:16:58 by cmoura-p         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,7 +15,7 @@ NAME = main
 COO = c++ -g
 COOFLAGS = -Wall -Wextra -Werror -std=c++98
 
-SRC = 	main.cpp
+SRC = 	main.cpp replaceStream.cpp
 OBJ = $(SRC:.cpp=.o)
 
 RM = rm -f
