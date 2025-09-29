@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 13:00:13 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/08/29 15:12:23 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/09/29 15:41:13 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ int	main(int argc, char **argv)
 		while (i < argc)
 		{
 			std::string str(argv[i]);
-			std::string::size_type j = 0;
+			std::size_t j = 0;
 			while (j < str.length())
 			{
 				if (str[j] >= 'a' && str[j] <= 'z')

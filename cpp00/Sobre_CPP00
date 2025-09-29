@@ -1,0 +1,55 @@
+CPP00 (2 exercicios)
+- exercicio 00
+  esse exercicio eh muto simples
+  soh possui um arquivo "megaphone.cpp"
+  introduz apenas a STL, ou standar template lirary
+  com alguns de seus comandos mais basicos.
+  o conceito de namespace, o operador de resolucao de escopo (::)
+  std::string
+  std::size_t ou std::string::size_type
+  std::cout
+  std::endl
+
+- exercicio 01
+  esse exercicio ja eh um pouco mais sofisticado
+  ja introduz o conceito de
+  - classe (public and private)
+  - atributos de classe
+  - funcoes membro(metodos)
+  arquivos .cpp e .hpp
+  - phoneBook: classe simples, todos os metodos publicos, sem parametros
+  - contactList: classe simples, todos os metodos publicos, com parameros
+  - utils (sem classe)
+  duas novidades:
+  - std::signal(SIGQUIT, handle_sigquit)
+    como usar signals em c++
+    chama a funcao handle_sigquit
+        void	handle_sigquit(int)
+        {
+	        std::cout << "\nSIGQUIT handled..." << std::endl;
+	        std::cout << "Exiting..." << std::endl;
+	        std::exit(0);
+        }
+
+  - if (!std::getline(std::cin, cmd))
+    essa instrucao le a linha onde se enconta o prompt e joga em cmd
+
+  o conceito de construtor e destrutor
+    PhoneBook::PhoneBook() : index(-1), nextIndex(0)
+    {}
+    ou
+    void ContactList::setInfo(std::string firstName,
+				std::string lastName,
+				std::string nickName,
+				std::string phoneNum,
+				std::string secret)
+    {
+	      this->firstName = firstName;
+        this->lastName = lastName;
+        this->nickName = nickName;
+        this->phoneNum = phoneNum;
+        this->secret = secret;
+    }
+
+  outras funcoes utilizadas que nao fazem parte da std::
+    .empty  .length  .substr

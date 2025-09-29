@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 23:02:37 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/09/06 11:11:16 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/09/29 16:27:42 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ int safeAtoi(const std::string& s, bool &ok)
 	return num;
 }
 
-std::string formatField(const std::string& field)
+std::string formatField(const std::string &field)
 {
 	if (field.length() > 10)
 		return (field.substr(0,9) + '.');
