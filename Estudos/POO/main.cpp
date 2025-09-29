@@ -68,3 +68,32 @@ int main()
 
 	oh well, fiamos por aqui, por enquanto
 */
+/*
+Ponteiros para funcoes globais
+
+void hello() {
+    std::cout << "Hello\n";
+}
+
+int main() {
+    void (*f)() = &hello; // ponteiro para função global
+    f(); // chama direto
+}
+
+Ponteiros para metodos de classe
+class Harl {
+public:
+    void debug() {
+        std::cout << "Debugging...\n";
+    }
+};
+
+int main() {
+    Harl harl;
+
+    void (Harl::*f)() = &Harl::debug; // ponteiro para método
+    (harl.*f)();   // precisa do objeto
+    ( (&harl)->*f )(); // ou via ponteiro de objeto
+}
+
+ */

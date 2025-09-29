@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/28 19:08:35 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/09/28 19:22:24 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/09/29 10:55:55 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,5 +28,6 @@ class Harl
 		Harl();
 		~Harl();
 		void complain(std::string level);
+		void (Harl::*functions[4])(void);
 };
 #endif
