@@ -5,16 +5,16 @@ CPP01 (6 exercicios)
 	randomhump.cpp
 
 	aqui temos um unico arquivo HPP que guarda a classe Zombie
-	tem um atributo privado
-	e desenvolvi construtor e destrutor dentro da classe
+	que tem um atributo privado
+	eu desenvolvi construtor e destrutor dentro da classe
 	tem mais uma funcao membro que nao recebe nada nem devolve nada
 	tem mais duas funcoes que nao pertencem a classe
 
 	a grande novidade desse exercicio eh a alocacao de memoria
-	quer informacao na heap
+	se quero informacao na heap
 		Zombie *newZ = new Zombie(name);
 		newZ->announce();
-	quer informacao na stack
+	se quero informacao na stack
 		Zombie randC(name);
 		randC.announce();
 	importante lembrar que quando houver new tem haver delete
@@ -58,6 +58,7 @@ CPP01 (6 exercicios)
 	Esse exercicio tambem nao trabalha com classe mas esta recheado de novidades
 	A mais simples de todas eh a saida de erro std::cerr em lugar do std::cout
 	A mais importante eh trabalhar com stream, ou seja, fluxo de qq info
+		no nosso caso vamos ler um texto de dentro de um arquivo
 		trazendo do c eh o nosso antigo fd, open e close com recursos deliciosos
 		para leitura, busca, append e etc.
 	da biblioteca padrao std:: temos
@@ -65,14 +66,14 @@ CPP01 (6 exercicios)
 		na versao C++98 a sintaxe eh
 		std::ifstream fileIn(fileName.c_str());
 			fileName eh o nome do arquivo que existe
-			fileIn eh o conteudo encontado em fileName
+			fileIn esta sendo armazenado o conteudo encontado em fileName
 			c_str eh um metodo da classe std::string e serve para converter
 				o std::string em um const *char, senao nao haveria conversa
 				com o ifstream no C++98
 
 	. std::ofstream (output file stream) - preparando o arquivo de gravacao
 		std::ofstream fileOut((fileName+".replace").c_str())
-		aqui fileOut vai receber um nome
+		aqui fileOut ser criado vazio recebendo um nome
 
 	. std::istreambuf_iterator - aqui sim vamos pegar o conteudo que criamos na leitura
 		std::istreambuf_iterator<char> begin(fileIn);
@@ -80,7 +81,7 @@ CPP01 (6 exercicios)
 		std::string conteudo(begin, end);
 		simples assim, na primeira instrucao ele aponta ao inicio do texto
 			na segunda ele aponta ao fim e na ultima instrucao ele cria
-			em conteudo o que ha em fileIn de begin ate end
+			na variavel conteudo o que ha em fileIn de begin ate end
 			(begin, end e conteudo sao variaveis que eu criei)
 			<char> eh o tipo da variavel que estamos trabalhando
 
@@ -145,4 +146,16 @@ CPP01 (6 exercicios)
 		std::cout << "Bye!\n"; }
 
 
+Contas da mamae
 
+casa 			220
+semana 50x5 = 	250
+remedios		100
+alessandra		200
+		TOTAL	770		NO BR 	818 condominio
+								300	contador
+								300	bradesco
+						TOTAL	1.418,00			2.000	PAPAI
+													4.770	PREFEITURA RJ
+													2.200	RENDA MAV
+											TOTAL	8.970,00 + 2.580,00 - 1418,00 = 10.132
