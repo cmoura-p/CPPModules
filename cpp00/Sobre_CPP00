@@ -44,7 +44,7 @@ CPP00 (2 exercicios)
 				std::string phoneNum,
 				std::string secret)
     {
-	      this->firstName = firstName;
+	    this->firstName = firstName;
         this->lastName = lastName;
         this->nickName = nickName;
         this->phoneNum = phoneNum;

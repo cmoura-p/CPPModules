@@ -29,6 +29,7 @@ CPP01 (6 exercicios)
 
 - exercicio 02
 	aqui nao ha classe. Eh um arquivo main.cpp para enderecar memoria
+	comparando ao C eh o antigo swap
 		conteudo da memoria (valor)
 		enderenco da memoria (ponteiro)
 		referencia da memoria (&)
@@ -53,6 +54,8 @@ CPP01 (6 exercicios)
 	A assinatura da funcao eh com const e & para evitar criacao de "lixo"
 	Como as duas funcoes sao membros da classe elas tem livre acesso
 	ao atibuto privado _type
+	Outra diferenca do exercicio eh que o HumanoA cria o objeto ja com os dois atributos e
+	o HumanoB cria o objeto apenas com o nome e usa um metodo para dar conteudo ao Weapon
 
 - exercicio 04
 	Esse exercicio tambem nao trabalha com classe mas esta recheado de novidades
@@ -66,14 +69,14 @@ CPP01 (6 exercicios)
 		na versao C++98 a sintaxe eh
 		std::ifstream fileIn(fileName.c_str());
 			fileName eh o nome do arquivo que existe
-			fileIn esta sendo armazenado o conteudo encontado em fileName
+			fileIn onde esta sendo armazenado o conteudo encontado em fileName
 			c_str eh um metodo da classe std::string e serve para converter
 				o std::string em um const *char, senao nao haveria conversa
 				com o ifstream no C++98
 
 	. std::ofstream (output file stream) - preparando o arquivo de gravacao
 		std::ofstream fileOut((fileName+".replace").c_str())
-		aqui fileOut ser criado vazio recebendo um nome
+		aqui fileOut sera criado vazio recebendo um nome ("filename.replace")
 
 	. std::istreambuf_iterator - aqui sim vamos pegar o conteudo que criamos na leitura
 		std::istreambuf_iterator<char> begin(fileIn);
@@ -102,6 +105,12 @@ CPP01 (6 exercicios)
 - exercicio 05
 	Chegamos a um ponto mais robusto. Vamos usar ponteiros para funcoes membro
 
+	Criar uma "funcao ponteiro" faz a execucao apontar para
+	um endereco de memoria e nao para uma funcao especifica
+	porque na hora de executar desreferneciamos uma variavel
+	que aponta para a funcao que se deseja executar, no caso
+	das funcoes membro
+
 	Antes uma passadinha rapida pelos ponteiros para funcoes simples:
 		void hello() { std::cout << "Hello\n"; }
 		void bye() { std::cout << "Bye!\n"; }
@@ -128,6 +137,7 @@ CPP01 (6 exercicios)
 
     	void (Harl::*f)();				(declaracao)
     	f = &Harl::hello;				(atribuicao)
+
 		(harl.*f)();					(execucao) usando objeto
 		ou
     	( (&harl)->*f )();				(execucao) usando ponteiro para objeto
@@ -145,17 +155,3 @@ CPP01 (6 exercicios)
 	void Harl::bye(void)  {
 		std::cout << "Bye!\n"; }
 
-
-Contas da mamae
-
-casa 			220
-semana 50x5 = 	250
-remedios		100
-alessandra		200
-		TOTAL	770		NO BR 	818 condominio
-								300	contador
-								300	bradesco
-						TOTAL	1.418,00			2.000	PAPAI
-													4.770	PREFEITURA RJ
-													2.200	RENDA MAV
-											TOTAL	8.970,00 + 2.580,00 - 1418,00 = 10.132

@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 17:04:04 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/09/06 11:51:24 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/10/02 14:40:40 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ int main()
 		if (cmd == "ADD")
 		{
 			if (phoneBook.addContact())
-        		std::cout << "Contact added...\n";
+				std::cout << "Contact added...\n";
 		}
 		else if (cmd == "SEARCH")
 			phoneBook.searchContacts();
@@ -37,11 +37,11 @@ int main()
 		{
 			std::cout << "Tchau..." << std::endl;
 			break;
-        }
-        else if (cmd.empty())
+		}
+		else if (cmd.empty())
 			continue;
 		else
 			std::cout << "Unknown action...\n";
-        }
-		return 0;
-    }
+	}
+	return 0;
+}
