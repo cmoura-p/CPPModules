@@ -6,11 +6,11 @@
 #    By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/24 17:00:17 by cmoura-p          #+#    #+#              #
-#    Updated: 2025/09/29 18:49:32 by cmoura-p         ###   ########.fr        #
+#    Updated: 2025/10/05 16:16:54 by cmoura-p         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = replace
+NAME = main
 
 COO = c++ -g
 COOFLAGS = -Wall -Wextra -Werror -std=c++98
