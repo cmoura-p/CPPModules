@@ -1,0 +1,22 @@
+Representação de números em ponto flutuante
+
+As representações em ponto flutuante variam de máquina para
+máquina, como já mencionei. Felizmente, uma é de longe a mais
+comum atualmente: o padrão IEEE-754.
+Esse padrão é tão prevalente que vale a pena analisá-lo em
+profundidade; é bem provável que você consiga usar essas
+informações na sua plataforma (procure por ieee754.h).
+
+
+Um float IEEE-754 (4 bytes) ou double (8 bytes) possui três
+componentes (há também um formato análogo de precisão estendida de 96 bits
+no IEEE-854): um bit de sinal que indica se o número
+é positivo ou negativo, um expoente que indica sua ordem
+de grandeza e uma mantissa que especifica os dígitos reais
+do número. Usando floats de precisão simples como exemplo,
+aqui está o layout dos bits:
+
+seeeeeeemmmmmmmmmmmmmmmmmmmmmmmmm significado
+31 0 bit #
+
+s = bit de sinal, e = expoente, m = mantissa

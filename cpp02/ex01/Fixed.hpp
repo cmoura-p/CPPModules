@@ -6,11 +6,15 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 19:39:37 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/10/02 19:40:05 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/10/07 19:02:26 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#ifndef FIXED_HPP
+#define FIXED_HPP
 
 #include <iostream>
 #include <cmath>
 
+#endif
 

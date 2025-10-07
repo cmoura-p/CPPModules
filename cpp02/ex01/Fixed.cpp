@@ -6,10 +6,16 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 19:39:19 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/10/02 19:39:32 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/10/07 19:06:17 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Fixed.hpp"
 
+class Fixed {
 
+	private:
+	
+	public:
+
+};
