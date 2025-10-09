@@ -6,16 +6,63 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 19:39:19 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/10/07 19:06:17 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/10/09 20:21:06 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Fixed.hpp"
 
-class Fixed {
+Fixed::Fixed() : _rawNumber(0){
+	std::cout << "Default constructor called " << std::endl;
+}
 
-	private:
-	
-	public:
+Fixed::Fixed(const Fixed &other){
+	std::cout << "Copy constructor called " << std::endl;
+	*this = other;
+}
 
-};
+Fixed &Fixed::operator=(const Fixed &rhs){
+	std::cout << "Copy assignment operator called" << std::endl;
+	if (this != &rhs)
+		_rawNumber = rhs.getRawBits();
+	return (*this);
+}
+
+Fixed::~Fixed(){
+	std::cout << "Destructor called " << std::endl;
+}
+
+Fixed::Fixed(const int IntNumber){
+	std::cout << "Integer constructor called " << std::endl;
+	_rawNumber = IntNumber << _fractBits; //!!!!!!!!!!!
+}
+
+Fixed::Fixed(const float FloatNumber){
+	std::cout << "Float constructor called " << std::endl;
+	_rawNumber = round(FloatNumber * (1 << _fractBits)); // !!!!!!!!!
+}
+
+float Fixed::toFloat( void ) const{
+	return (static_cast<float>(_rawNumber) / (1 << _fractBits)); // !!!!!!!!
+}
+
+int Fixed::toInt( void ) const{
+	return (_rawNumber >> _fractBits); // !!!!!!!!
+}
+
+int Fixed::getRawBits(void) const
+{
+	std::cout << "getRawBits member function called" << std::endl;
+	return (_rawNumber);
+}
+
+void Fixed::setRawBits(int const raw)
+{
+	std::cout << "setRawBits member function called" << std::endl;
+	this->_rawNumber = raw;
+}
+// !!!!!!!!!!!!
+std::ostream& operator<<(std::ostream& os, const Fixed& obj){
+	os << obj.toFloat();
+	return (os);
+}

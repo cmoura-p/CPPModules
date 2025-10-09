@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 17:20:03 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/09/29 17:04:37 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/10/09 15:22:58 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,12 @@
 int main()
 {
 	{
-		Zombie *z = newZombie("HeapZ");
+		Zombie *z = newZombie("ZombieH");
 		z->announce();
 		delete z;
 	}
 	{
-		randomChump("StackZ");
+		randomChump("ZombieS");
 	}
 	return 0;
 }

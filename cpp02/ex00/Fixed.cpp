@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:42:24 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/10/07 18:56:08 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/10/09 18:55:59 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,21 +21,21 @@ Fixed::Fixed(const Fixed &copyc){
 	*this = copyc;
 }
 
-Fixed::~Fixed(){
-	std::cout << "Destructor called " << std::endl;
-}
-
-Fixed& Fixed::operator=(const Fixed &copyo){
+Fixed &Fixed::operator=(const Fixed &copyo){
 	std::cout << "Copy assignment operator called" << std::endl;
 	if (this != &copyo)
-		this->_fixpNumber = copyo.getRawBits();
+		_fixpNumber = copyo.getRawBits();
 	return (*this);
+}
+
+Fixed::~Fixed(){
+	std::cout << "Destructor called " << std::endl;
 }
 
 int Fixed::getRawBits(void) const
 {
 	std::cout << "getRawBits member function called" << std::endl;
-	return (this->_fixpNumber);
+	return (_fixpNumber);
 }
 
 void Fixed::setRawBits(int const raw)

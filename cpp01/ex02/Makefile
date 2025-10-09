@@ -6,11 +6,11 @@
 #    By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/02 19:08:07 by cmoura-p          #+#    #+#              #
-#    Updated: 2025/09/15 20:05:54 by cmoura-p         ###   ########.fr        #
+#    Updated: 2025/10/09 15:51:19 by cmoura-p         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = main
+NAME = brain
 
 COO = c++ -g
 COOFLAGS = -Wall -Wextra -Werror -std=c++98
