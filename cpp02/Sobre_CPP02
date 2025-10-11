@@ -20,3 +20,14 @@ seeeeeeemmmmmmmmmmmmmmmmmmmmmmmmm significado
 31 0 bit #
 
 s = bit de sinal, e = expoente, m = mantissa
+
+
+Entendendo forma canonica e outras coisas
+
+- Polimorfismo - tambem conhecido como fuction overload
+	(many different functions with the same name and taking different parameters)
+
+- Operator overload - in practices it will aload you to overload a function
+						corresponding to an operator or at least most C++ operators
+
+- Canonical form of a class

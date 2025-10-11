@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:42:24 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/10/09 18:55:59 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/10/11 13:25:14 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,9 +16,8 @@ Fixed::Fixed() : _fixpNumber(0){
 	std::cout << "Default constructor called " << std::endl;
 }
 
-Fixed::Fixed(const Fixed &copyc){
+Fixed::Fixed(const Fixed &copyc): _fixpNumber(copyc._fixpNumber) {
 	std::cout << "Copy constructor called " << std::endl;
-	*this = copyc;
 }
 
 Fixed &Fixed::operator=(const Fixed &copyo){
