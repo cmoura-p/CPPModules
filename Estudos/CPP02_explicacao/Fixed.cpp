@@ -8,55 +8,31 @@
 
 const int Fixed::fractionalBits = 8;
 
-/*
- * CONSTRUTORES, DESTRUTOR E OPERADOR DE ATRIBUIÇÃO
- *
- * Esta classe representa números em ponto fixo.
- * O valor é armazenado internamente como um inteiro (fixedPointValue),
- * e interpretado com uma quantidade fixa de bits reservados para a parte fracionária.
- */
-
-// Construtor padrão
-// Inicializa o valor em ponto fixo com 0
 Fixed::Fixed() : fixedPointValue(0) {
 	std::cout << "fractionalBits constante: " << Fixed::fractionalBits << std::endl;
-	// O valor padrão é 0, o que significa que não há parte fracionária.
-	// Isso é útil para inicializar objetos sem valores específicos.
 	std::cout << "Construtor padrão chamado: fixedPointValue = " << this->fixedPointValue << std::endl;
 }
-
-// Construtor com int
-// Este construtor converte um valor inteiro para a representação de ponto fixo.
-// '<< fractionalBits' desloca os bits do número inteiro para a esquerda,
-// o que equivale a multiplicar por 2^fractionalBits (ou 256, se fractionalBits = 8).
-// Isso posiciona o valor corretamente na escala de ponto fixo.
 Fixed::Fixed(const int integerValue)
 {
 	std::cout << "fractionalBits constante: " << Fixed::fractionalBits << std::endl;
 	std::cout << "Construtor com int chamado: integerValue = " << integerValue << std::endl;
 	// Exemplo: se fractionalBits = 8, e fixedPointValue = 5,
 	// o resultado será 5 << 8 = 1280 (ou seja, 5.0 em ponto fixo).
-	// 0000 0000 0000 0000 0000 0000 0101 (5)
-	// 0000 0000 0000 0000 0101 0000 0000 (5 << 8) = 1280
+	// 0000 0000 0000 0000 0000 0101 (5)
+	// 0000 0000 0000 0101 0000 0000 (5 << 8) = 1280
 	// Movimentou os bits 8 vezes para a esquerda, o que equivale a multiplicar por 256.
 	this->fixedPointValue = integerValue << fractionalBits;
 	std::cout << "Valor em ponto fixo após conversão: fixedPointValue = " << this->fixedPointValue << std::endl;
 }
 
-// Construtor com float
-// Converte um número em ponto flutuante para a representação de ponto fixo.
-// '1 << fractionalBits' calcula o fator de escala (2^fractionalBits).
-// Multiplicamos o float por esse fator para ajustar a casa decimal.
-// Em seguida, usamos 'roundf' para arredondar o resultado para o inteiro mais próximo,
-// assegurando maior precisão na conversão.
 Fixed::Fixed(const float floatValue)
 {
 	std::cout << "fractionalBits constante: " << Fixed::fractionalBits << std::endl;
 	std::cout << "Construtor com float chamado: floatValue = " << floatValue << std::endl;
 	// Exemplo: se fractionalBits = 8, e fixedPointValue = 5.5,
 	// o resultado será roundf(5.5 * 256) = 1408 (ou seja, 5.5 em ponto fixo).
-	// 000 0000 0000 0000 0000 0000 0000 0101 (5)
-	// 000 0000 0000 0000 0101 1000 0000 0000 (5.5 * (1 << 8))
+	// 0000 0000 0000 0000 0000 0101 (5)
+	// 0000 0000 0000 0101 1000 0000 (5.5 * (1 << 8))
 	// Incluiu um bit significativo a mais e movimentou os bits 8 vezes para a esquerda,
 	// o que equivale a multiplicar por 256.
 	this->fixedPointValue = roundf(floatValue * (1 << fractionalBits));

@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:42:24 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/10/11 13:25:14 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/10/20 22:16:14 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,14 +16,14 @@ Fixed::Fixed() : _fixpNumber(0){
 	std::cout << "Default constructor called " << std::endl;
 }
 
-Fixed::Fixed(const Fixed &copyc): _fixpNumber(copyc._fixpNumber) {
+Fixed::Fixed(const Fixed &other): _fixpNumber(other._fixpNumber) {
 	std::cout << "Copy constructor called " << std::endl;
 }
 
-Fixed &Fixed::operator=(const Fixed &copyo){
+Fixed &Fixed::operator=(const Fixed &rhs){
 	std::cout << "Copy assignment operator called" << std::endl;
-	if (this != &copyo)
-		_fixpNumber = copyo.getRawBits();
+	if (this != &rhs)
+		_fixpNumber = rhs.getRawBits();
 	return (*this);
 }
 
@@ -37,8 +37,7 @@ int Fixed::getRawBits(void) const
 	return (_fixpNumber);
 }
 
-void Fixed::setRawBits(int const raw)
+void Fixed::toInt(int const raw)
 {
-	std::cout << "setRawBits member function called" << std::endl;
 	this->_fixpNumber = raw;
 }

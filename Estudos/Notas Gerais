@@ -1,4 +1,4 @@
-Eh minha primeira experiencia em programacao orientada a objeto
+Minha primeira experiencia em programacao orientada a objeto
 
 Referencias bibliograficas	https://www.cplusplus.com/reference
 							www.cppreference.com
@@ -6,9 +6,9 @@ Referencias bibliograficas	https://www.cplusplus.com/reference
 Analogia pratica
 	- imagine uma sacola (classe)
 	- essa sacola guarda insumos (atributos)
-	- tambem estao na sacola as acoes (metodos) que explicam o que fazer
+	- tambem estao na sacola as acoes (metodos) que dizem o que fazer
 	  com os insumos
-	- isso da vida ao objeto
+	- criamos algo a partir das acoes sobre os insumos (objeto)
 	Uma sacola com farinha, leite e ovos acompanhados de uma receita.
 	O resultado eh o objeto bolo
 
@@ -41,14 +41,19 @@ Analogia pratica
 Observacoes:
 - objetos nao ficam dentro das classes
 - objetos sao instanciados pelas classes
-- dentro das classes ficam os atributos e os metodos
+- dentro das classes sao declarados os atributos e os metodos
 
-Detalhes do que estou aprendendo
+Detalhando a aprendizagem
 
 1. .hpp - arquivo header
 	em projetos orientados a objeto pode, e deve, haver varios .hpp
+	aqui sao criadas as classes e declaradas tambem as funcoes que
+	nao sao membros da classe (como no arquivo header do C ou .h)
 
 2. .cpp - arquivo de codigo
+	aqui eh construida a logica do processo, por exemplo main.cpp
+	para cada .hpp havera um .cpp, entretanto podemos ter
+	.cpp sem que haja um .hpp com o mesmo nome
 
 3. objeto
 	basicamente o objeto eh o resultado que se busca obter.
@@ -62,21 +67,21 @@ Detalhes do que estou aprendendo
 4. classe
 	eh definida no .hpp
 	ela dah vida ao objeto ja que em seu corpo acontece a
-	criacao dos atributos (como se fosse a struct) do objeto
+	criacao dos atributos do objeto (como se fosse a struct)
 	e tambem define os metodos que fazem parte da vida do objeto
 	(em geral classes tratam de objetos, e structs tratam de dados.
 	 classes bem estruturadas mantem os dados e o comportamento
 	 juntos. quando eh apenas sobre dados usamos struct)
 
 	sintaxe
-	class ClassEg
+	class Pessoas
 	{
 	private:
 		std::string fone;
 		std::string nome;
 	public:
-		ClassEg();
-		~ClassEg();
+		Pessoas();
+		~Pessoas();
 	};
 
 	Eh importante dizer que uma classe pode dar vida a varios objetos
@@ -105,22 +110,34 @@ Detalhes do que estou aprendendo
 	obs: pode haver mais de uma funcao mostrar()
 		 mas a ligacao esta acontecendo com "MinhaLib"
 
+	Outra maneira de trabalhar a namespace eh para "suprimir" seu uso
+	Por exemplo a biblioteca std, ao sinalizarmos esse namespace as
+	funcoes nao precisam mais dar essa referencia na hora da sua execucao
+
+	using namespace std;
+	agora posso simplesmente executar:
+	cout << "teste de namespace" << endl;
+	nao preciso mais fazer
+	std::cout << "teste de namespace" << std::endl;
+
+
 6. :: (operador de resolucao de escopo)(scope resolution operator)
 	   serve para "dizer de onde vem algo"
 	   fazer a ligacao com a classe/namespace
 
 7. construtores e destrutores
 	Os construtores e destrutores sao metodos especiais que quando
-	definidos na classe sao executados automaticamente. Nao sendo obrigatorios
+	definidos na classe sao executados automaticamente.
+
 	Eles sempre tem o nome da classe - ao destrutor se acrescenta ~ no inicio
 
 	O construtor serve para inicializar atributos
-	ClassEg::ClassEg() : fone("932316337"), nome("claudia")
+	Pessoas::Pessoas() : fone("932316337"), nome("claudia")
 	{
 	}
 
 	Os destrutores sao chamados automaticamente pelo sistema
-	ClassEg::~ClassE()
+	Pessoas::~Pessoas()
 	{
 	}
 
@@ -129,21 +146,38 @@ Detalhes do que estou aprendendo
 	utiliza a biblioteca string (std::string) que inicializa com nulo
 	suas variaveis (mal comparando seria um calloc em lugar de malloc)
 
-	Alem do nosso exemplo tambem tem outra maneira de usar o construtor
-		ClassEg::ClassEg()
+	Alem do nosso exemplo tambem tem outra maneira de inicializar os
+	atributos no construtor
+		Pessoas::Pessoas()
 		{
 			this->fone = "932316337";
 			this->nome = "Claudia";
 		}
-atualizacao forcada
-8. this->
-	poderia ser chamado de ponteiro oculto
-	ele "disponibiliza" o atributo para as funcoes membro
-	Ele aponta para o objeto que chamou o metodo
 
-	Alem de ser uma das formas de inicializar o construtor
+8. this->
+	Aqui comecamos a desvendar os "segredos" da POO
+	A keyword 'this' eh um ponteiro oculto criado pelo compilador
+	Toda funcao membro possui um ponteiro oculto. Qual a finalidade?
+	Ele aponta para o proprio objeto que chamou o metodo
+
+	class Pessoas {
+		public:
+    		void mostrar() const {
+        		std::cout << "Nome =     " << this->nome;
+				std::cout << "Telefone = " << this->fone;
+				std::endl;
+    		}
+	};
+
+	No nosso exemplo a funcao mostrar() nao possui atributos mas
+	ela eh uma funcao membro da classe Pessoas, por isso podemos
+	afirmar que o 'nome' e o 'fone' que serao impressos sao os do
+	objeto que chamou a funcao
+		p1.mostrar();
+
+	Alem de sua finalidade principal como ponteiro oculto, o 'this'
 	tambem pode ser usado quando ha ambiguidade de nomes
-	class Pessoa
+	class Pessoas
 	{
 	private:
 		std::string nome;
@@ -153,58 +187,73 @@ atualizacao forcada
 			this->nome = nome;
 		}
 	};
-	O "nome" da esquerda = atributo, "nome" da direita = parâmetro
+	O 'nome' da esquerda = atributo, 'nome' da direita = parâmetro
 	Sem o this->, o compilador usaria sempre o parâmetro local,
 	e o atributo da classe nunca seria modificado.
 
 	Quando uma classe eh instanciada, cada objeto cria sua
 	propria copia de atributos, sem o this-> ficaria confuso
 
-	Pessoa p1;
-	Pessoa p2;
+	Pessoas p1;
+	Pessoas p2;
 
 	p1.setNome("Maria");
 	p2.setNome("João");
 
-	A classe Pessoa instanciou os objetos p1 e p2
-	O metodo setNome eh o mesmo para guardar os nomes
-	Por que setNome utiliza o this-> os objetos p1 e p2 tem
-		o atributo "nome" com conteudos diferentes
+	A classe Pessoas instanciou os objetos p1 e p2
+	O metodo setNome eh o mesmo para guardar os nomes, nao importa
+	Por que setNome utiliza o this-> por conta da ambiguidade
+
 	No nosso primeiro exemplo, analogia pratica, nao usamos this->
 	nos atributos sabor nem peso porque nao ha ambiguidade entre os nomes
 
-9. metodo (funcao membro)
+	Finalizando o ponteiro oculto, o que sera impresso se executarmos
+	p2.mostrar(); ?
+
+9. funcao membro (metodo)
 	os metodos sao as "funcoes" que foram definidas na
 	classe e que servem para dar vida ao objeto.
 	Exemplos simples: incluir, excluir, mostar, calcular and so on
 
+	Toda funcao membro de uma classe possui um ponteiro oculto 'this'
+	a menos que ela seja static
+
 10. const e &
-	o papel do const depende de onde ele eh aplicado
-	- na definicao dos atributos da classe, [std::string nome;]
-		[const std::string nome] soh e usado quando o nome recebe um valor no
-								 construtor para nunca ser alterado
+	desde o C sabemos que o & serve para derreferenciar um conteudo, ou seja,
+	passa a referenciade memoria e nao o conteudo em si.
+	No C++ seu papel se mantem, mas aqui temos outra referencia que
+	eh o const. O papel do const depende de onde ele eh aplicado
+	- na declaracao de um metodo, [void printInfo() const;]
+		Isso garante que a funcao printInfo nao vai alterar nenhum
+		atributo da classe, se tentar da erro.
+
+	- na definicao dos atributos da classe (construtor)
+		[const std::string nome]
+		dessa maneira o nome recebe um valor no
+		construtor para nunca ser alterado
 
 	- na passagem de parametros,
+		SEM CONST
 		[void setInfo(std::string nome);]
 			No escopo do setInfo cria uma nova area com copia de nome
 			exemplo: passo "Claudia" para setInfo, vai haver duas "Claudia"s
 			(desperdicio, dependendo do projeto pode comprometer a performance)
-		[void setInfo(const std::string& nome);]
-			Passa o atributo por referencia NAO criando uma segunda area
-			porem const nao permite alteracao
+		SEM CONST COM &
 		[void setInfo(std::string& nome);]
 			Passa o atributo por referencia NAO criando uma segunda area
 			e permite a alteracao do conteudo
+		COM CONST COM &
+		[void setInfo(const std::string& nome);]
+			Passa o atributo por referencia NAO criando uma segunda area
+			porem const nao permite alteracao
 
-	- na prototipagem de um metodo, [void printInfo() const;]
-		Isso garante que a funcao printInfo nao vai alterar nenhum
-		atributo da classe, se tentar da erro.
+11. Forma Canonica
 
-	o papel do & eh o mesmo que em C, serve para derreferenciar algo, ou seja,
-	passa a referencia de onde o atributo se encontra e nao seu conteudo
+12. Operator Overload
 
 
-ANTES DE AVANCAR, vou deixar aqui um modelo estrutural de POO
+
+Um modelo estrutural de POO
 
 /projeto
   ├── main.cpp
@@ -212,6 +261,34 @@ ANTES DE AVANCAR, vou deixar aqui um modelo estrutural de POO
   ├── Carro.cpp
   ├── Funcoes.hpp
   ├── Funcoes.cpp
+
+----------------------------	main.cpp
+#include "Carro.hpp"
+#include "Utils.hpp"
+#include <iostream>
+
+int main() {
+    // Criando um objeto carro diretamente
+    Carro c1("Fusca");
+    c1.acelerar(20);
+    c1.frear(5);
+
+    std::cout << "Velocidade final do " << c1.getNome()
+              << ": " << c1.getVelocidade() << " km/h\n\n";
+
+    // Criando carro através da função externa
+    Carro* c2 = novoCarro("Gol");
+    c2->acelerar(50);
+    c2->frear(30);
+
+    std::cout << "Velocidade final do " << c2->getNome()
+              << ": " << c2->getVelocidade() << " km/h\n";
+
+    // Libera memória que foi alocada com new
+    delete c2;
+
+    return 0;
+}
 
 ----------------------------	carro.hpp
 #ifndef CARRO_HPP
@@ -281,45 +358,3 @@ Carro* novoCarro(const std::string& nome);
 Carro* novoCarro(const std::string& nome) {
     return new Carro(nome); // aloca dinamicamente
 }
-
-
-----------------------------	main.cpp
-#include "Carro.hpp"
-#include "Utils.hpp"
-#include <iostream>
-
-int main() {
-    // Criando carro diretamente
-    Carro c1("Fusca");
-    c1.acelerar(20);
-    c1.frear(5);
-
-    std::cout << "Velocidade final do " << c1.getNome()
-              << ": " << c1.getVelocidade() << " km/h\n\n";
-
-    // Criando carro através da função externa
-    Carro* c2 = novoCarro("Gol");
-    c2->acelerar(50);
-    c2->frear(30);
-
-    std::cout << "Velocidade final do " << c2->getNome()
-              << ": " << c2->getVelocidade() << " km/h\n";
-
-    // Libera memória que foi alocada com new
-    delete c2;
-
-    return 0;
-}
-
-
-
-
-
-
-Novidades mais avancadas
-- std::pair
-
-Outros alem do basico (C++11)
-stoi
-try
-catch

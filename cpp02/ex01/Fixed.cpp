@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 19:39:19 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/10/14 17:49:27 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/10/20 23:02:51 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ Fixed::Fixed() : _rawNumber(0){
 	std::cout << "Default constructor called " << std::endl;
 }
 
-Fixed::Fixed(const Fixed &other){
+Fixed::Fixed(const Fixed &other) {
 	std::cout << "Copy constructor called " << std::endl;
 	*this = other;
 }
@@ -33,7 +33,7 @@ Fixed::~Fixed(){
 }
 
 Fixed::Fixed(const int IntNumber){
-	std::cout << "Integer constructor called " << std::endl;
+	std::cout << "Int constructor called " << std::endl;
 	_rawNumber = IntNumber << _fractBits; //!!!!!!!!!!!
 }
 
@@ -52,16 +52,16 @@ int Fixed::toInt( void ) const{
 
 int Fixed::getRawBits(void) const
 {
-	std::cout << "getRawBits member function called" << std::endl;
+//	std::cout << "getRawBits member function called" << std::endl;
 	return (_rawNumber);
 }
 
 void Fixed::setRawBits(int const raw)
 {
-	std::cout << "setRawBits member function called" << std::endl;
+//	std::cout << "setRawBits member function called" << std::endl;
 	this->_rawNumber = raw;
 }
-// !!!!!!!!!!!!
+
 std::ostream& operator<<(std::ostream& os, const Fixed& obj){
 	os << obj.toFloat();
 	return (os);
