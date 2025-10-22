@@ -6,11 +6,11 @@
 #    By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/02 19:36:19 by cmoura-p          #+#    #+#              #
-#    Updated: 2025/10/02 19:37:05 by cmoura-p         ###   ########.fr        #
+#    Updated: 2025/10/22 12:50:41 by cmoura-p         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = RoundF
+NAME = Fixed
 
 COO = c++ -g
 COOFLAGS = -Wall -Wextra -Werror -std=c++98

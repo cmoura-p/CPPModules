@@ -1,33 +1,20 @@
-Representação de números em ponto flutuante
+This project, with up to 4 exercises, deals with mathematics, specifically integers and floating-point numbers. The main objective, however, is to present canonical form, polymorphism, and operator overloading.
 
-As representações em ponto flutuante variam de máquina para
-máquina, como já mencionei. Felizmente, uma é de longe a mais
-comum atualmente: o padrão IEEE-754.
-Esse padrão é tão prevalente que vale a pena analisá-lo em
-profundidade; é bem provável que você consiga usar essas
-informações na sua plataforma (procure por ieee754.h).
+(Esse projeto, de ate 4 exercicios, trabalha com matematica. Nomeadamente
+inteiros e ponto-flutuante. O objetivo principal entretanto eh apresentar
+a forma canonica, polimorfismo e sobrecarga de opradores)
 
+- 	Polimorfismo -
+	The word polymorphism means having many forms. In C++, polymorphism concept can be applied to functions and operators. A single function name can work differently in different situations. Similarly, an operator works different when used in different context.
+	(A palavra polimorfismo significa ter muitas formas. Em C++, o conceito de polimorfismo pode ser aplicado a funções e operadores. Um único nome de função pode funcionar de forma diferente em diferentes situações. Da mesma forma, um operador funciona de forma diferente quando usado em contextos diferentes.)
 
-Um float IEEE-754 (4 bytes) ou double (8 bytes) possui três
-componentes (há também um formato análogo de precisão estendida de 96 bits
-no IEEE-854): um bit de sinal que indica se o número
-é positivo ou negativo, um expoente que indica sua ordem
-de grandeza e uma mantissa que especifica os dígitos reais
-do número. Usando floats de precisão simples como exemplo,
-aqui está o layout dos bits:
+-	Operator overloading -
+	Operator overloading means giving a new meaning to an operator
+  	(like +, -, *, []) when it is used with objects.
+	(Sobrecarga de operadores significa dar um novo significado a um operador
+	(como +, -, *, []) quando ele é usado com objetos.)
 
-seeeeeeemmmmmmmmmmmmmmmmmmmmmmmmm significado
-31 0 bit #
+- 	Canonical form
+	Boolean algebra is the foundation of digital electronics, enabling the design and analysis of logic circuits. Canonical and standard forms are key concepts in Boolean algebra, used to simplify and optimize these circuits for better performance.
+	(A álgebra booleana é a base da eletrônica digital, permitindo o projeto e a análise de circuitos lógicos. Formas canônicas e padrões são conceitos-chave na álgebra booleana, usados ​​para simplificar e otimizar esses circuitos para melhor desempenho.)
 
-s = bit de sinal, e = expoente, m = mantissa
-
-
-Entendendo forma canonica e outras coisas
-
-- Polimorfismo - tambem conhecido como fuction overload
-	(many different functions with the same name and taking different parameters)
-
-- Operator overload - in practices it will aload you to overload a function
-						corresponding to an operator or at least most C++ operators
-
-- Canonical form of a class
