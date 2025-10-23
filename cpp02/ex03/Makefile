@@ -6,7 +6,7 @@
 #    By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/02 19:36:19 by cmoura-p          #+#    #+#              #
-#    Updated: 2025/10/22 19:53:46 by cmoura-p         ###   ########.fr        #
+#    Updated: 2025/10/23 18:47:08 by cmoura-p         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,7 +15,7 @@ NAME = point
 COO = c++ -g
 COOFLAGS = -Wall -Wextra -Werror -std=c++98
 
-SRC = 	main.cpp Fixed.cpp
+SRC = 	main.cpp Fixed.cpp Point.cpp
 OBJ = $(SRC:.cpp=.o)
 
 RM = rm -f

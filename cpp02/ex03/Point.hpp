@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 19:39:37 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/10/22 20:10:08 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/10/23 18:46:31 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,6 @@ class Point{
 	private:
 		Fixed const x;
 		Fixed const y;
-		static const int _fractBits = 8;
 
 	public:
 		Point();
