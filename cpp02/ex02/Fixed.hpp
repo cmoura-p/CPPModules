@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 19:39:37 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/10/22 13:13:28 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/10/22 19:31:53 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,9 +58,9 @@ class Fixed{
 
 //		Static methods min and max
 		static	Fixed &min(Fixed &x, Fixed &y);
-		static	Fixed &min(const Fixed &x, const Fixed &y);
 		static	Fixed &max(Fixed &x, Fixed &y);
-		static	Fixed &max(const Fixed &x, const Fixed &y);
+		static	const Fixed &min(const Fixed &x, const Fixed &y);
+		static	const Fixed &max(const Fixed &x, const Fixed &y);
 };
 // To print results
 std::ostream& operator<<(std::ostream& os, const Fixed& obj);
