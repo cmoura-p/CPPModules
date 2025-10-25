@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 19:39:19 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/10/22 19:45:55 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/10/23 22:19:38 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ Fixed &Fixed::operator=(const Fixed &rhs){
 Fixed::~Fixed(){
 //	std::cout << "Destructor called " << std::endl;
 }
-
+//--------------------------------------------------------------------------
 Fixed::Fixed(const int IntNumber){
 //	std::cout << "Int constructor called " << std::endl;
 	_rawNumber = IntNumber << _fractBits;
@@ -59,6 +59,7 @@ void Fixed::setRawBits(int const raw)
 {
 	this->_rawNumber = raw;
 }
+//-------------------------------------------------------------------------
 // Booleans
 bool	Fixed::operator>(const Fixed &rhs) const{
 	return (this->_rawNumber > rhs._rawNumber);

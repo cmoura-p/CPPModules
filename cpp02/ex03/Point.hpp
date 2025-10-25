@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 19:39:37 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/10/23 18:46:31 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/10/23 23:11:25 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 #include <iostream>
 #include <cmath>
 
-class Point{
+class Point {
 	private:
 		Fixed const x;
 		Fixed const y;
