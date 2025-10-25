@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 19:39:19 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/10/25 14:57:43 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/10/25 17:57:57 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,13 +25,27 @@ Point &Point::operator=(const Point &rhs){
 		(Fixed)this->x = rhs.x;
 		(Fixed)this->y = rhs.y;
 	}
- */
-
-// verificar o void para rhs
+*/
 	(void) rhs;
  	return (*this);
 }
 
 Point::~Point(){}
 
+Point::Point(float fx, float fy)
+	: x(Fixed(fx)), y(Fixed(fy))
+{}
+
+Fixed Point::getX() const{
+	return x;
+}
+
+Fixed Point::getY() const{
+	return y;
+}
+
+std::ostream& operator<<(std::ostream& os, const Point& obj){
+	os << "(" << obj.getX() << ", " << obj.getY() << ")";
+	return (os);
+}
 

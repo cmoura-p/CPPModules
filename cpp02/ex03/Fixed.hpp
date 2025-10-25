@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 19:39:37 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/10/22 19:31:53 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/10/25 17:01:17 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 class Fixed{
 	private:
 		int _rawNumber;
-		static const int _fractBits = 8;
+		static const int _fractBits;
 
 	public:
 		Fixed();
@@ -35,6 +35,7 @@ class Fixed{
 
 		float toFloat( void ) const;
 		int toInt( void ) const;
+		Fixed abs() const;
 
 //		Booleans operators
 		bool	operator>(const Fixed &rhs) const;

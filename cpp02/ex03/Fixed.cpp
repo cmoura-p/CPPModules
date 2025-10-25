@@ -6,11 +6,13 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 19:39:19 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/10/23 22:19:38 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/10/25 17:02:24 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Fixed.hpp"
+
+ const int Fixed::_fractBits = 8;
 
 Fixed::Fixed() : _rawNumber(0){
 //	std::cout << "Default constructor called " << std::endl;
@@ -50,13 +52,18 @@ int Fixed::toInt( void ) const{
 	return (_rawNumber >> _fractBits);
 }
 
-int Fixed::getRawBits(void) const
-{
+Fixed Fixed::abs() const{
+	if (this->getRawBits() < 0)
+		return Fixed(-this->getRawBits());
+	return *this;
+}
+
+
+int Fixed::getRawBits(void) const{
 	return (_rawNumber);
 }
 
-void Fixed::setRawBits(int const raw)
-{
+void Fixed::setRawBits(int const raw){
 	this->_rawNumber = raw;
 }
 //-------------------------------------------------------------------------

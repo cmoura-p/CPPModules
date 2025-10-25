@@ -1,11 +1,22 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   bsp.cpp                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/25 16:56:31 by cmoura-p          #+#    #+#             */
+/*   Updated: 2025/10/25 18:11:57 by cmoura-p         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "Point.hpp"
 
-// Função auxiliar que calcula a área de um triângulo formado por três pontos
+// Calcular a area do Triangulo
 static Fixed triangleArea(Point const &p1, Point const &p2, Point const &p3)
 {
 	Fixed two = 2;
 
-	// Detalhe da fórmula usada
 	std::cout << "\nFórmula usada para calcular a área do triângulo:" << std::endl;
 	std::cout << "  |x1(y2 - y3) + x2(y3 - y1) + x3(y1 - y2)| / 2" << std::endl;
 	std::cout << "Substituindo os valores para o triângulo com os pontos:"
@@ -19,11 +30,10 @@ static Fixed triangleArea(Point const &p1, Point const &p2, Point const &p3)
 
 	std::cout << "Resultado intermediário da fórmula: " << result << std::endl;
 	std::cout << "Área (valor absoluto): " << result.abs() << std::endl;
-
 	return result.abs();
 }
 
-// Função que verifica se um ponto está estritamente dentro de um triângulo
+// Se o ponto está dentro de um triângulo
 bool bsp(Point const a, Point const b, Point const c, Point const point)
 {
 	std::cout << std::endl << std::endl << "===================================================" << std::endl << std::endl;
@@ -32,51 +42,38 @@ bool bsp(Point const a, Point const b, Point const c, Point const point)
 			  << "B(" << b.getX() << ", " << b.getY() << "), "
 			  << "C(" << c.getX() << ", " << c.getY() << ")" << std::endl;
 	std::cout << "Ponto a verificar: " << "(" << point.getX() << ", " << point.getY() << ")" << std::endl;
-
-	// Calculando a área do triângulo original
 	std::cout << "\nCalculando a área total do triângulo ABC..." << std::endl;
 	Fixed total = triangleArea(a, b, c);
 	std::cout << "Área total do triângulo ABC: " << total << std::endl;
 
-	// Calculando as áreas dos subtriângulos
 	std::cout << "\nCalculando as áreas dos subtriângulos..." << std::endl;
 	Fixed a1 = triangleArea(point, b, c);
 	std::cout << "Área do subtriângulo ABP: " << a1 << std::endl;
-
 	Fixed a2 = triangleArea(a, point, c);
 	std::cout << "Área do subtriângulo ACP: " << a2 << std::endl;
-
 	Fixed a3 = triangleArea(a, b, point);
 	std::cout << "Área do subtriângulo ABP: " << a3 << std::endl << std::endl;
-
-	// Verificando se o ponto está sobre alguma borda
 	std::cout << "Verificando se o ponto está sobre alguma borda do triângulo..." << std::endl;
 	std::cout << "Área do subtriângulo ABP: " << a1 << ", "
 			  << "Área do subtriângulo ACP: " << a2 << ", "
 			  << "Área do subtriângulo ABP: " << a3 << std::endl;
-
-	if (a1 == 0 || a2 == 0 || a3 == 0)
-	{
+	if (a1 == 0 || a2 == 0 || a3 == 0)	{
 		std::cout << ">>> Um dos subtriângulos tem área zero, indicando que o ponto está sobre uma borda do triângulo." << std::endl;
 		std::cout << ">>> O ponto está sobre uma das bordas. Não é considerado dentro." << std::endl;
-		return false; 
+		return false;
 	}
 	std::cout << "O ponto não está sobre as bordas." << std::endl;
 
-	// Verificando a soma das áreas
 	std::cout << "\nVerificando a soma das áreas dos subtriângulos:" << std::endl;
 	std::cout << "Soma das áreas: a1 + a2 + a3 = " << a1 << " + " << a2 << " + " << a3
 			  << " = " << (a1 + a2 + a3) << std::endl;
 	std::cout << "Área total do triângulo: " << total << std::endl;
-
 	Fixed result = total - (a1 + a2 + a3);
 	std::cout << "Diferença entre a área total e a soma das subáreas: " << result << std::endl;
 	std::cout << "Valor absoluto da diferença: " << result.abs() << std::endl;
-
-	if (result.abs() <= 0)
-	{
-		std::cout << ">>> A diferença é menor ou igual a zero." << std::endl;
-		std::cout << ">>> Conclusão: O ponto está DENTRO do triângulo." << std::endl;
+	if (result.abs() <= 0){
+		std::cout << ">>> A diferença é maior que zero." << std::endl;
+		std::cout << ">>> Conclusão: O ponto está FORA do triângulo." << std::endl;
 		return true;
 	}
 	else
@@ -86,7 +83,4 @@ bool bsp(Point const a, Point const b, Point const c, Point const point)
 		return false;
 	}
 }
-
-
-
 

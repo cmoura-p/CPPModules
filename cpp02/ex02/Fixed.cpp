@@ -6,12 +6,13 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 19:39:19 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/10/22 19:45:55 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/10/25 16:39:22 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Fixed.hpp"
 
+const int Fixed::_fractBits = 8;
 Fixed::Fixed() : _rawNumber(0){
 //	std::cout << "Default constructor called " << std::endl;
 }

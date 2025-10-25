@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 19:39:37 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/10/23 23:11:25 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/10/25 16:53:51 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,17 +19,21 @@
 
 class Point {
 	private:
-		Fixed const x;
-		Fixed const y;
+		const Fixed x;
+		const Fixed y;
 
 	public:
 		Point();
+		~Point();
 		Point(const Point &other);
 		Point &operator=(const Point &rhs);
-		~Point();
+		Point(float fx, float fy);
 
+		Fixed getX() const;
+		Fixed getY() const;
 };
 
 bool bsp( Point const a, Point const b, Point const c, Point const point);
 
+std::ostream& operator<<(std::ostream &out, const Point &point);
 #endif

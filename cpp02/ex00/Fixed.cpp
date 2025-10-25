@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:42:24 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/10/20 22:16:14 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/10/25 19:19:25 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,9 +35,4 @@ int Fixed::getRawBits(void) const
 {
 	std::cout << "getRawBits member function called" << std::endl;
 	return (_fixpNumber);
-}
-
-void Fixed::toInt(int const raw)
-{
-	this->_fixpNumber = raw;
 }
