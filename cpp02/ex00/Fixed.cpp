@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:42:24 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/10/25 19:19:25 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/10/31 17:18:20 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ Fixed::Fixed(const Fixed &other): _fixpNumber(other._fixpNumber) {
 Fixed &Fixed::operator=(const Fixed &rhs){
 	std::cout << "Copy assignment operator called" << std::endl;
 	if (this != &rhs)
-		_fixpNumber = rhs.getRawBits();
+		_fixpNumber = rhs._fixpNumber;
 	return (*this);
 }
 

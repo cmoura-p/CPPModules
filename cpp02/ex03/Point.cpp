@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 19:39:19 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/10/26 16:58:09 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/10/31 18:45:41 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,13 +18,13 @@ Point::Point() : x(0), y(0){
 Point::Point(const Point &other) : x(other.x), y(other.y){}
 
 Point &Point::operator=(const Point &rhs){
-	if (this != &rhs)
+/* 	if (this != &rhs)
 	{
 		(Fixed)this->x = rhs.x;
 		(Fixed)this->y = rhs.y;
 	}
-
-//	(void) rhs;
+*/
+	(void) rhs;
  	return (*this);
 }
 
