@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 19:14:50 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/10/26 19:23:50 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/10/28 20:44:01 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,11 +49,13 @@ ClapTrap::~ClapTrap(){
 
 void ClapTrap::attack(const std::string &target){
 	if (_hitPoints <= 0){
-		std::cout << "ClapTrap " << _name << " has no hit points to attack" << std::endl;
+		std::cout << "ClapTrap " << _name << " has no hit points to attack "
+			<< target << std::endl;
 		return;
 	}
 	if (_energyPoints <= 0){
-		std::cout << "ClapTrap " << _name << " has no energy points to attack" << std::endl;
+		std::cout << "ClapTrap " << _name << " has no energy points to attack "
+			<< target << std::endl;
 		return;
 	}
 	_energyPoints--;

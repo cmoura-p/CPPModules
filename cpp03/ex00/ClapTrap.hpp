@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 18:26:07 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/10/26 19:02:15 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/10/28 20:16:47 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,10 +24,10 @@ class ClapTrap {
 
 	public:
 		ClapTrap();
-		~ClapTrap();
+		ClapTrap(std::string newName);
 		ClapTrap (const ClapTrap &other);
 		ClapTrap &operator=(const ClapTrap &rhs);
-		ClapTrap(std::string newName);
+		~ClapTrap();
 
 		void attack(const std::string &target);
 		void takeDamage(unsigned int amount);
