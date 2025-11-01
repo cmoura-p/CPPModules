@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 19:39:19 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/10/25 17:02:24 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/11/01 09:13:02 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,8 +53,8 @@ int Fixed::toInt( void ) const{
 }
 
 Fixed Fixed::abs() const{
-	if (this->getRawBits() < 0)
-		return Fixed(-this->getRawBits());
+	if (_rawNumber < 0)
+		return Fixed(-_rawNumber);
 	return *this;
 }
 

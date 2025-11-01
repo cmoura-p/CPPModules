@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 16:56:31 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/10/31 19:24:05 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/11/01 09:49:57 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,30 +28,28 @@ Fixed	area(Point const& a, Point const& b, Point const& c)
 
 // A given point is going to be used to calculte 3
 // new triangles with the 3 vertex of the original triangle
-// triangle point, a, b
-// triangle point, a, c
-// triangle point, b, c
+// triangle 1 - point, a, b
+// triangle 2 - point, a, c
+// triangle 3 - point, b, c
 // a new area is going to be created by the sum of the 3 new triangles
 // if the new area is smaller then the area of the original triangle
-// the is inside. If its iqual, its on the edge. if Its bigger, its outside
+// it is inside. If its equal, its on the edge. if Its bigger, its outside
 
-// returns true if the point lies inside the triangle (not on the edge).
+// returns true if the point lies inside the triangle.
 bool	bsp(Point const a, Point const b, Point const c, Point const point)
 {
-	Fixed		originalArea = area(a, b, c);
+	Fixed originalArea = area(a, b, c);
 
-	Fixed		PointAB = area(a, b, point);
-	Fixed		PointAC = area(a, point, c);
-	Fixed		PointBC = area(point, b, c);
+	Fixed PointAB = area(a, b, point);
+	Fixed PointAC = area(a, point, c);
+	Fixed PointBC = area(point, b, c);
 
-	//if (PointAB == 0 | Point AC == 0 | Point BC == 0)
-	//    return false;
+	if (PointAB == 0 || PointAC == 0 || PointBC == 0)
+	    return false;
 
-	Fixed		result = originalArea - (PointAB + PointAC + PointBC);
-
-	//Fixed const	epsilon(0.004f);
-
-	if (result.abs() <= 0)
+	Fixed result = originalArea - (PointAB + PointAC + PointBC);
+	Fixed eps = (Fixed(1) / Fixed(1000));
+	if (result.abs() <= eps)
 		return (true);
 	return (false);
 }

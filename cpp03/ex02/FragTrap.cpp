@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 23:53:39 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/10/31 12:10:01 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/11/01 11:40:53 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,22 +42,7 @@ FragTrap::~FragTrap(){
 	std::cout << "FragTrap " << _name << " destroyed" << std::endl;
 }
 
-void	FragTrap::attack(std::string const& target){
-	if (_hitPoints <= 0)
-	{
-		std::cout << "FragTrap " << _name << " has no hit points left" << std::endl;
-		return;
-	}
-	if (_energyPoints <= 0)
-	{
-		std::cout << "FragTrap " << _name << " has no energy points left" << std::endl;
-		return;
-	}
-	_energyPoints--;
-	std::cout << "FragTrap " << _name << " attacked " << target << ", causing " << _attackDamage
-			<< " points of demage" << std::endl;
-}
 void	FragTrap::highFivesGuys(void){
-	std::cout << "FragTrap " << _name << " requests a highfive ;)" << std::endl;
+	std::cout << "\nFragTrap " << _name << " requests a highfive ;)" << std::endl;
 }
 
