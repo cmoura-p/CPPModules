@@ -6,14 +6,14 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 23:28:31 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/11/02 12:31:14 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/11/02 15:03:49 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "WrongCat.hpp"
 
 WrongCat::WrongCat(void){
-	this->type = "WrongCAT";
+	this->type = "WrongCat";
 	std::cout << "WrongCat constructor called" << std::endl;
 }
 
@@ -33,5 +33,5 @@ WrongCat::~WrongCat(void){
 }
 
 void WrongCat::makeSound(void) const{
-	std::cout << this->type << "says: mi-auau" << std::endl;
+	std::cout << this->type << " says: mi-auau" << std::endl;
 }

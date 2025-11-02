@@ -6,13 +6,13 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 18:21:04 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/11/02 12:33:25 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/11/02 15:06:00 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Animal.hpp"
 
-Animal::Animal(): type("Marioli"){
+Animal::Animal(): type("Animal marioli"){
 	std::cout << "Animal constructor called" << std::endl;
 }
 

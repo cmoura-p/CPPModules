@@ -6,13 +6,13 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 23:27:40 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/11/02 12:32:59 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/11/02 15:05:38 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "WrongAnimal.hpp"
 
-WrongAnimal::WrongAnimal() : type("Claudia"){
+WrongAnimal::WrongAnimal() : type("WrongAnimal cmoura-p"){
 	std::cout << "WrongAnimal constructor called" << std::endl;
 }
 

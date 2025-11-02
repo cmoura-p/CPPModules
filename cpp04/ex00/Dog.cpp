@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 18:21:56 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/11/02 12:21:06 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/11/02 14:31:58 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ Dog::~Dog(){
 }
 
 void Dog::makeSound() const{
-	std::cout << this->type << " says: Auau" << std::endl;
+	std::cout << type << " says: Auau 🐶" << std::endl;
 }
 
 
