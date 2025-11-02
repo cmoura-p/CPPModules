@@ -6,7 +6,7 @@
 #    By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/01 18:23:21 by cmoura-p          #+#    #+#              #
-#    Updated: 2025/11/01 18:24:03 by cmoura-p         ###   ########.fr        #
+#    Updated: 2025/11/02 12:14:08 by cmoura-p         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,7 +15,7 @@ NAME = Animal
 COO = c++ -g
 COOFLAGS = -Wall -Wextra -Werror -std=c++98
 
-SRC = 	main.cpp Animal.cpp Cat.cpp Dog.cpp 
+SRC = 	main.cpp Animal.cpp Cat.cpp Dog.cpp WrongAnimal.cpp WrongCat.cpp
 OBJ = $(SRC:.cpp=.o)
 
 RM = rm -f

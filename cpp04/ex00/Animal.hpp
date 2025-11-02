@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 11:53:20 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/11/01 18:18:39 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/11/02 10:49:45 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,16 +31,21 @@ class Animal{
 };
 
 #endif
+/*
+Uma função virtual é uma função membro declarada em uma classe base usando a palavra-chave `virtual`
+ e  redefinida (sobrescrita) na classe derivada. Funções virtuais permitem polimorfismo em tempo de
+ execução, chamando a função correta por meio de um ponteiro ou referência da classe base.
 
-//	virtual method asks for virtual destructor. Without virtual, only the base class destructor (Animal)
-//	would run — which could cause resource leaks or undefined behavior for derived classes.
-//	Adding virtual keyword will make the resolution of the function call dynamic.
-//	Dynamic dispatch means the resolution will be done during the execution (runtime resolution/runtime polymorphism),
-//	not during compiling (static binding: the base class method is called, even if the object is of the derived class)
+Funções virtuais estão principalmente relacionadas à herança, permitindo que classes derivadas
+ forneçam suas próprias implementações de funções da classe base.
 
-//	O método virtual exige um destrutor virtual. Sem o virtual, apenas o destrutor da classe base (Animal)
-//	seria executado — o que poderia causar vazamentos de recursos ou comportamento indefinido para as classes derivadas.
-//	Adicionar a palavra-chave virtual tornará a resolução da chamada de função dinâmica.
-//	Despacho dinâmico significa que a resolução será feita durante a execução (resolução em tempo de
-//	execução/polimorfismo em tempo de execução), não durante a compilação (vinculação estática: o método da classe base
-//	é chamado, mesmo que o objeto seja da classe derivada).
+Quando um objeto de uma classe derivada é excluído por meio de um ponteiro para a classe base,
+ um destrutor virtual na classe base garante que os destrutores da classe derivada e da classe base
+ sejam chamados, liberando todos os recursos com segurança.
+
+O destrutor virtual é declarado usando a palavra-chave `virtual` na classe base.
+
+Se uma classe possui alguma função virtual, seu destrutor também deve ser declarado como virtual.
+Isso é crucial para a limpeza adequada em cenários polimórficos, especialmente ao lidar com
+ memória dinâmica e herança.
+*/

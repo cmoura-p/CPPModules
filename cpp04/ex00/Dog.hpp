@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 18:20:30 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/11/01 18:20:32 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/11/02 11:00:26 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,9 @@ class Dog : public Animal
 {
 	public:
 		Dog();
-		Dog(const Dog &copy);
-		Dog &operator=(const Dog &copy);
-		virtual ~Dog();
+		Dog(const Dog &other);
+		Dog &operator=(const Dog &rhs);
+		~Dog();
 
 		void makeSound() const;
 };

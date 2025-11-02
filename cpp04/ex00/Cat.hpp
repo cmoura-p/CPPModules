@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   cat.hpp                                            :+:      :+:    :+:   */
+/*   Cat.hpp                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 18:19:39 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/11/01 18:19:42 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/11/02 12:08:54 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,9 @@ class Cat : public Animal
 {
 	public:
 		Cat();
-		Cat(const Cat &copy);
-		Cat &operator=(const Cat &copy);
-		virtual ~Cat();
+		Cat(const Cat &other);
+		Cat &operator=(const Cat &rhs);
+		~Cat();
 
 		void makeSound() const;
 };
