@@ -6,14 +6,15 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 18:21:04 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/11/02 15:06:00 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/11/03 15:07:12 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Animal.hpp"
 
+//Animal::Animal(std::string type): type("Animal marioli"){		(A)
 Animal::Animal(): type("Animal marioli"){
-	std::cout << "Animal constructor called" << std::endl;
+	std::cout << "Animal default constructor called" << std::endl;
 }
 
 Animal::Animal(const Animal &other) : type(other.type) {

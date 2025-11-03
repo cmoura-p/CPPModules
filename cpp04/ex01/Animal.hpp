@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 11:53:20 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/11/02 10:49:45 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/11/03 17:32:12 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ class Animal{
 		std::string type;
 
 	public:
+	//	Animal(std::string type);			(A)
 		Animal();
 		Animal(const Animal &other);
 		Animal &operator=(const Animal &rhs);
@@ -27,7 +28,6 @@ class Animal{
 
 		virtual void makeSound() const;
 		std::string getType() const;
-
 };
 
 #endif

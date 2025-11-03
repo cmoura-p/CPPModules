@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 11:51:10 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/11/02 17:53:51 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/11/03 16:37:30 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,15 +14,15 @@
 #include "Dog.hpp"
 #include "Cat.hpp"
 
-int main()
+/* int main()
 {
 	std::cout << "Creating individual Dog and Cat:" << std::endl;
-	const Animal* j = new Dog();
-	const Animal* i = new Cat();
+	const Animal* cao = new Dog();
+	const Animal* gato = new Cat();
 
 	std::cout << "\nDeleting Dog and Cat:" << std::endl;
-	delete j;
-	delete i;
+	delete cao;
+	delete gato;
 
 	std::cout << "\nCreating an array of Animals:" << std::endl;
 	const int size = 4;
@@ -38,18 +38,84 @@ int main()
 		delete animals[i];
 
 	std::cout << "\nTesting deep copy:" << std::endl;
-	Dog original;
-	original.setIdea(0, "Chase the cat");			// ta dando segfault aqui
-	original.setIdea(1, "Bark at the mailman");
-
-	Dog copy = original;
-	copy.setIdea(0, "Sleep all day");
+	Cat original;
+	original.setIdea(0, "Chase the cat");
+	original.setIdea(1, "Bark at the postman");
+	std::cout << "------------------------------------\n";
+	Cat copyCat = original;
+	copyCat.setIdea(0, "Sleep all day");
 
 	std::cout << "Original idea[0]: " << original.getIdea(0) << std::endl;
-	std::cout << "Copy idea[0]:     " << copy.getIdea(0) << std::endl;
+	std::cout << "CopyCat idea[0]:     " << copyCat.getIdea(0) << std::endl;
 
 	std::cout << "Original idea[1]: " << original.getIdea(1) << std::endl;
-	std::cout << "Copy idea[1]:     " << copy.getIdea(1) << std::endl;
+	std::cout << "CopyCat idea[1]:     " << copyCat.getIdea(1) << std::endl;
+
+	// testes de Mariana
 
 	return 0;
+}
+ */
+int	main(void)
+{
+	std::cout << "\n----Basic test----" << std::endl;
+	Animal const* d = new Dog();
+	Animal const* c = new Cat();
+
+	std::cout << "\n----Destruct heap allocated objects----" << std::endl;
+	delete(d);
+	delete(c);
+
+	std::cout << "\n----Array test----" << std::endl;
+	int const	arraySize = 4;
+	Animal const* animal[arraySize];
+
+	for (int i = 0; i < arraySize; i++)
+	{
+		if (i < arraySize / 2)
+		{
+			std::cout << i << std::endl;
+			animal[i] = new Dog();
+		}
+		else
+		{
+			std::cout << i << std::endl;
+			animal[i] = new Cat();
+		}
+	}
+
+	std::cout << "\n----Make sound test----" << std::endl;
+	for (int i = 0; i < arraySize; i++)
+	{
+		std::cout << i << std::endl;
+		animal[i]->makeSound();
+	}
+
+	std::cout << "\n----Destruct array----" << std::endl;
+	for (int i = 0; i < arraySize; i++)
+	{
+		std::cout << i << std::endl;
+		delete(animal[i]);
+	}
+
+	std::cout << "\n----Deep copy test----" << std::endl;
+	Cat	grumpy;
+	grumpy.setIdea(0, "Frown at people");
+	Cat	grumpyCopy(grumpy);
+	std::cout << "***Original idea: " << grumpy.getIdea(0) << " -> " << grumpy.getBrainPtr() << std::endl;
+	std::cout << "***Copy idea: " << grumpyCopy.getIdea(0) << " -> " << grumpyCopy.getBrainPtr() << std::endl;
+	grumpyCopy.setIdea(0, "Hiss at people");
+	std::cout << "***Modified copy idea: " << grumpyCopy.getIdea(0) << " -> " << grumpyCopy.getBrainPtr() << std::endl;
+	std::cout << "***Original idea: " << grumpy.getIdea(0) << " -> " << grumpy.getBrainPtr() << std::endl;
+
+	std::cout << "\n----Busy mind test----" << std::endl;
+	Dog	milo;
+	for (int i = 0; i < 100; i++)
+		milo.setIdea(i, "Squirrel!");
+	for(int i = 0; i < 100; i++)
+		std::cout << "Milo's idea " << i << ": " << milo.getIdea(i) << std::endl;
+
+	std::cout << "\n----Destruct stack-allocated objects----" << std::endl;
+
+	return (0);
 }
