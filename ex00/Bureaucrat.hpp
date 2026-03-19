@@ -17,9 +17,6 @@ class Bureaucrat {
         Bureaucrat &operator=(const Bureaucrat &rhs);
         ~Bureaucrat();
 
-//        std::string getName() const;
-//        int getGrade();
-
         std::string const&	getName(void) const;
         int					getGrade(void) const;
 
@@ -36,10 +33,10 @@ class Bureaucrat {
                 virtual const char* what() const throw();
         };
 
-        class InvalidCopyAssignmentException : public std::exception            {
+/*        class InvalidCopyAssignmentException : public std::exception {
             public:
                 virtual const char* what() const throw();
-        };
+        }; */
 };
 std::ostream& operator<<(std::ostream& os, Bureaucrat const& bur);
 
