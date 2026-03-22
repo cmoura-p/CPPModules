@@ -2,50 +2,37 @@
 #define BUREAUCRAT_HPP
 
 #include <iostream>
-#include <string>
 #include <exception>
+#include <string>
 
 class Bureaucrat {
-    private:
-        const std::string _name;
-        int _grade;
+private:
+	std::string const _name;
+	int _grade;
 
-    public:
-        Bureaucrat();
-        Bureaucrat(std::string const& newName, int newGrade);
-        Bureaucrat(const Bureaucrat &other);
-        Bureaucrat &operator=(const Bureaucrat &rhs);
-        ~Bureaucrat();
+public:
+	Bureaucrat();
+	Bureaucrat(Bureaucrat const &other);
+	Bureaucrat& operator=(Bureaucrat const &rhs);
+	Bureaucrat(std::string const &newName, int newGrade);
+	~Bureaucrat();
 
-//        std::string getName() const;
-//        int getGrade();
+	std::string const& getName() const;
+	int getGrade() const;
 
-        std::string const&	getName(void) const;
-        int					getGrade(void) const;
+	void increment();
+	void decrement();
 
-        void increment(void);
-        void decrement(void);
-
-        class GradeTooHighException : public std::exception {
-            public:
-                virtual const char* what() const throw();
-        };
-
-        class GradeTooLowException : public std::exception {
-            public:
-                virtual const char* what() const throw();
-        };
-
-        class InvalidCopyAssignmentException : public std::exception            {
-            public:
-                virtual const char* what() const throw();
-        };
+	class GradeTooHighException : public std::exception {
+	public:
+		virtual const char* what() const throw();
+	};
+	class GradeTooLowException : public std::exception {
+	public:
+		virtual const char* what() const throw();
+	};
 };
-std::ostream& operator<<(std::ostream& os, Bureaucrat const& bur);
+
+std::ostream& operator<<(std::ostream &out, Bureaucrat const &rhs);
 
 #endif
-
-
-//Nao quero respostas que me deixem sem pensar, 
-//quero ser desafiada, quero alternativas pra que 
-//possa pensar e discutir o resultado
