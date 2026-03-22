@@ -4,7 +4,7 @@ Bureaucrat::Bureaucrat() : _name("default"), _grade(75) {}
 Bureaucrat::Bureaucrat(Bureaucrat const &other) : _name(other._name), _grade(other._grade) {}
 Bureaucrat& Bureaucrat::operator=(Bureaucrat const &rhs) {
 	if (this != &rhs)
-		*this = rhs;
+		_grade = rhs._grade;
 	return (*this);
 }
 Bureaucrat::Bureaucrat(std::string const &newName, int newGrade) : _name(newName), _grade(newGrade) {
@@ -37,7 +37,7 @@ const char* Bureaucrat::GradeTooHighException::what() const throw() {
 	return ("Grade is too high");
 }
 const char* Bureaucrat::GradeTooLowException::what() const throw() {
-	return ("Grade is too high");
+	return ("Grade is too low");
 }
 
 std::ostream& operator<<(std::ostream &out, Bureaucrat const &rhs) {
