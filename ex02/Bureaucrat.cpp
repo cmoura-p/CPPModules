@@ -44,6 +44,15 @@ void Bureaucrat::signForm(AForm &f) {
                   << " because " << e.what() << std::endl;
     }
 }
+void Bureaucrat::executeForm(AForm const &f) const {
+	try {
+		f.execute(*this);
+	}
+	catch(const std::exception& e) {
+		std::cout << this->_name << " couldn't execute " << f.getName() <<
+					" because: " << e.what() << "." << std::endl;
+	}
+}
 
 const char* Bureaucrat::GradeTooHighException::what() const throw() {
 	return ("Grade is too high");

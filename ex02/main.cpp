@@ -1,4 +1,137 @@
-#include "Form.hpp"
+#include "Bureaucrat.hpp"
+#include "PresidentialPardonForm.hpp"
+#include "RobotomyRequestForm.hpp"
+#include "ShrubberyCreationForm.hpp"
+#include "AForm.hpp"
+#include <cstdlib>
+#include <ctime>
+
+int	main(void)
+{
+	std::srand(std::time(NULL)); //randomize robotomy at runtime
+	Bureaucrat	billy("Billy", 5);
+
+/* 	Bureaucrat	bob("Bob", 25);
+	Bureaucrat	tom("Tom", 75);
+	Bureaucrat	bill("Bill", 2);
+	Bureaucrat	john("John", 150);
+
+	ShrubberyCreationForm	home("home");
+	ShrubberyCreationForm	car("car");
+	ShrubberyCreationForm	gard("garden");
+	std::cout << "\n-----------------Shrubbery Creation Form-----------------"<< std::endl;
+	try
+	{
+		std::cout << bob << " ";
+		std::cout << home << " ";
+		bob.signForm(home);
+		std::cout << home;
+		bob.executeForm(home);
+	}
+	catch (std::exception const& e)
+	{
+		std::cout << "Exception Shrubbery Creation Form: " << e.what() << std::endl;
+	}
+
+ *//* 	PresidentialPardonForm pardon("Arthur");
+	std::cout << "\n-----------------Presidential Pardon Form-----------------"<< std::endl;
+	try
+	{
+		std::cout << pardon;
+		bob.executeForm(pardon);
+		bob.signForm(pardon);
+		std::cout << pardon;
+		bob.executeForm(pardon);
+	}
+	catch (std::exception const& e)
+	{
+		std::cout << "Exception Bob error: " << e.what() << std::endl;
+	}
+
+	try
+	{
+		std::cout << billy;
+		billy.signForm(pardon);
+		std::cout << pardon;
+		billy.executeForm(pardon);
+	}
+	catch (std::exception const& e)
+	{
+		std::cout << "Exception Billy error: " << e.what() << std::endl;
+	}
+ */
+
+  	std::cout << "\n-----------------Robotomy Request Form-----------------"<< std::endl;
+	try
+	{
+		AForm* formPtr = new RobotomyRequestForm("Marvin");
+		std::cout << *formPtr;
+		billy.signForm(*formPtr);
+		std::cout << *formPtr;
+		formPtr->execute(billy);
+
+		delete formPtr;
+	}
+	catch (std::exception const& e)
+	{
+		std::cout << "Exception caught in main: " << e.what() << std::endl;
+	}
+
+	std::cout << "\n--Another Robotomy Request Form--"<< std::endl;
+	RobotomyRequestForm	robotomy("Marvin");
+	try
+	{
+		std::cout << robotomy;
+		billy.signForm(robotomy);
+		std::cout << robotomy;
+		robotomy.execute(billy);
+	}
+	catch (std::exception const& e)
+	{
+		std::cout << "Exception caught in main: " << e.what() << std::endl;
+	}
+
+	return (0);
+}
+
+
+
+
+
+
+
+
+
+/* #include "Bureaucrat.hpp"
+#include "ShrubberyCreationForm.hpp"
+#include <iostream>
+
+int main() {
+    try {
+        Bureaucrat bob("Bob", 1);
+
+        ShrubberyCreationForm form("home");
+
+        std::cout << form << std::endl;
+
+        bob.signForm(form);
+        bob.executeForm(form);
+
+    } catch (std::exception &e) {
+        std::cout << "Exception: " << e.what() << std::endl;
+    }
+
+    return 0;
+}
+
+ */
+
+
+
+
+
+
+/* #include "AForm.hpp"
 #include "Bureaucrat.hpp"
 
 int main() {
@@ -104,7 +237,7 @@ int main() {
 
     try {
         Bureaucrat bob("Bob", 50);
-        Form tax("TaxForm", false, 45, 30);
+        AForm tax("TaxForm", false, 45, 30, "");
 
         std::cout << bob << std::endl;
         std::cout << tax << std::endl;
@@ -124,3 +257,4 @@ int main() {
 
     return 0;
 }
+ */

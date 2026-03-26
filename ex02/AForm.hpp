@@ -9,17 +9,19 @@ class Bureaucrat;
 
 class AForm {
 private:
-	std::string const _name;
-	bool _isSigned;
-	int const _gradeToSign;
-	int const _gradeToExec;
+	std::string const	_name;
+	bool 				_isSigned;
+	int const 			_gradeToSign;
+	int const 			_gradeToExec;
+	std::string const	_target;
 
 public:
 	AForm();
 	AForm(AForm const &other);
 	AForm& operator=(AForm const &rhs);
-	AForm(std::string const &newName, bool newSigned, int const &newGradeS, int const &newGradeE);
-	~AForm();
+	AForm(std::string const &newName, int newGradeS,
+			int newGradeE, std::string const &newTarget);
+	virtual ~AForm();
 
 	virtual void execute(Bureaucrat const &executor) const = 0;
 
@@ -27,14 +29,20 @@ public:
 	bool isSigned() const;
 	int getGradeS() const;
 	int getGradeE() const;
+	std::string const& getTarget() const;
 
-	void beSigned(const Bureaucrat &b);
+	void beSigned(const Bureaucrat &beS);
+	void beExecuted(const Bureaucrat &beE) const;
 
 	class GradeTooHighException : public std::exception {
 	public:
 		virtual const char* what() const throw();
 	};
 	class GradeTooLowException : public std::exception {
+	public:
+		virtual const char* what() const throw();
+	};
+	class FormNotSignedException : public std::exception {
 	public:
 		virtual const char* what() const throw();
 	};
