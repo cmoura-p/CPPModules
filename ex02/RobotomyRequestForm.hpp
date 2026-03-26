@@ -2,6 +2,7 @@
 #define ROBOTOMYREQUESTFORM_HPP
 
 #include <iostream>
+#include <string>
 #include "AForm.hpp"
 
 class RobotomyRequestForm : public AForm {
@@ -13,7 +14,8 @@ public:
     RobotomyRequestForm& operator=(const RobotomyRequestForm &rhs);
     ~RobotomyRequestForm();
 
-    void execute(Bureaucrat const &executor) const;		//classe concreta - override
+    void execute(Bureaucrat const &executor) const;
+
 };
 
 #endif

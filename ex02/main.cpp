@@ -9,10 +9,18 @@
 int	main(void)
 {
 	std::srand(std::time(NULL)); //randomize robotomy at runtime
+	
+	try
+	{
+		Bureaucrat	tom("Tom", 17);
+		std::cout << "Tudo certo com " << tom << std::endl;
+	}
+	catch (std::exception const& e)
+	{
+		std::cout << "Exception Tom error: " << e.what() << std::endl;
+	}	
 	Bureaucrat	billy("Billy", 5);
-
-/* 	Bureaucrat	bob("Bob", 25);
-	Bureaucrat	tom("Tom", 75);
+ 	Bureaucrat	bob("Bob", 25);
 	Bureaucrat	bill("Bill", 2);
 	Bureaucrat	john("John", 150);
 
@@ -33,7 +41,7 @@ int	main(void)
 		std::cout << "Exception Shrubbery Creation Form: " << e.what() << std::endl;
 	}
 
- *//* 	PresidentialPardonForm pardon("Arthur");
+/* 	PresidentialPardonForm pardon("Arthur");
 	std::cout << "\n-----------------Presidential Pardon Form-----------------"<< std::endl;
 	try
 	{
