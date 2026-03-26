@@ -4,7 +4,7 @@
 
 RobotomyRequestForm::RobotomyRequestForm() : AForm() {}
 RobotomyRequestForm::RobotomyRequestForm(const std::string &newTarget) :
-		AForm("Robotmy Request", 72, 45, newTarget) {}
+		AForm("Robotomy Request", 72, 45, newTarget) {}
 RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm &other) :
 		AForm(other) {}
 RobotomyRequestForm& RobotomyRequestForm::operator=(const RobotomyRequestForm &rhs) {

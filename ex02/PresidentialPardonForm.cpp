@@ -2,7 +2,7 @@
 
 PresidentialPardonForm::PresidentialPardonForm(): AForm() {}
 PresidentialPardonForm::PresidentialPardonForm(const std::string &newTarget) :
-        AForm("Presentioal Pardon", 25, 5, newTarget) {}
+        AForm("Presential Pardon", 25, 5, newTarget) {}
 PresidentialPardonForm::PresidentialPardonForm(const PresidentialPardonForm &other) :
         AForm(other) {}
 PresidentialPardonForm& PresidentialPardonForm::operator=(const PresidentialPardonForm &rhs) {
@@ -15,6 +15,6 @@ void PresidentialPardonForm::execute(Bureaucrat const &executor) const
 {
     beExecuted(executor);
 
-    std::cout << "Testando o perdao presidencial" << std::endl;
-
+    std::cout << getTarget() << " has been pardoned by Zaphod Beeblebrox"
+        << std::endl;
 }
