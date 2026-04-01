@@ -15,9 +15,9 @@ OBJ = $(SRC:.cpp=.o)
 RM = rm -f
 
 $(NAME): $(OBJ)
-	@echo "Creating $(NAME)"
+	@echo "Creating $(NAME) ex03"
 	@$(COO) $(COOFLAGS) -o $(NAME) $(OBJ)
-	@echo "$(NAME) created successfully ✔️"
+	@echo "Bureaucrat and Interns created successfully ✔️"
 
 all: $(NAME)
 

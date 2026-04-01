@@ -9,7 +9,7 @@ OBJ = $(SRC:.cpp=.o)
 RM = rm -f
 
 $(NAME): $(OBJ)
-	@echo "Creating $(NAME)"
+	@echo "Creating $(NAME) ex00"
 	@$(COO) $(COOFLAGS) -o $(NAME) $(OBJ)
 	@echo "$(NAME) created successfully ✔️"
 
