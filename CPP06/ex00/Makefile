@@ -6,7 +6,7 @@
 #    By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/01 13:19:39 by cmoura-p          #+#    #+#              #
-#    Updated: 2026/04/01 13:20:06 by cmoura-p         ###   ########.fr        #
+#    Updated: 2026/04/02 18:25:49 by cmoura-p         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -21,7 +21,7 @@ OBJ = $(SRC:.cpp=.o)
 RM = rm -f
 
 $(NAME): $(OBJ)
-	@echo "Creating $(NAME) ex00"
+	@echo "Creating $(NAME)"
 	@$(COO) $(COOFLAGS) -o $(NAME) $(OBJ)
 	@echo "$(NAME) created successfully ✔️"
 
