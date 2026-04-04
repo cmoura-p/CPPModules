@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/01 13:18:59 by cmoura-p          #+#    #+#             */
-/*   Updated: 2026/04/02 19:33:39 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2026/04/04 15:12:08 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,25 +32,24 @@ int main(void)
 	std::cout << "Raw uintptr_t: " << fruitVSerialized << std::endl;
 
 	std::cout << std::endl;
-	std::cout << "[Deserialized pointer]" << std::endl;
+	std::cout << "[Deserialized raw]" << std::endl;
 	std::cout << "Memory address: " << fruitVDeserialized << std::endl;
 	std::cout << "Fruit name: " << fruitVDeserialized->fruit << std::endl;
 	std::cout << "Fruit weight: " << fruitVDeserialized->weight << std::endl;
 
 	std::cout << std::endl;
-	std::cout << "[Test: modify weight in Deserialized pointer]" << std::endl;
+	std::cout << "[Test: modify weight of object]" << std::endl;
 	fruitVPtr->setWeight(15);
+	std::cout << "Check Object's new weight: " << fruitVPtr->weight << std::endl;
 	std::cout << "Check Deserialized pointer's weight: " << fruitVDeserialized->weight << std::endl;
-	std::cout << "Check Original pointer's weight: " << fruitVPtr->weight << std::endl;
 	
 	
 	std::cout << std::endl;
 	std::cout << "[Veredict]" << std::endl;
 	if (fruitVPtr == fruitVDeserialized)
-		std::cout << "Original pointer == Deserialized pointer" << std::endl;
+		std::cout << "Weight has changed in Deserialized pointer as well" << std::endl;
 	else
 		std::cout << "Original pointer != Deserialized pointer" << std::endl;
-
-    return (0);
+	return (0);
 }
 
