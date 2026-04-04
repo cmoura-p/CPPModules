@@ -1,0 +1,19 @@
+@startuml
+
+class Bureaucrat {
+  - name: string
+  - grade: int
+  + signForm()
+  + executeForm()
+}
+
+class Form {
+  - name: string
+  - isSigned: bool
+  - requiredGrade: int
+  + beSigned()
+}
+
+Bureaucrat --> Form : signs
+
+@enduml
