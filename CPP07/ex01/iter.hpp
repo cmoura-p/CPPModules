@@ -2,11 +2,24 @@
 #define ITER_HPP
 
 #include <cstring>
+#include <iostream>
 
-template <typename T>
-void iter(T *array, size_t lenght, void(*f)(T const&)) {
-	for (size_t i = 0; i < lenght, i++)
-		f(array[i]);
+template <typename T, typename F>
+void iter(T *array, size_t lenght, F exec) {
+	for (size_t i = 0; i < lenght; i++)
+		exec(array[i]);
 }
 
+template <typename T, typename F>
+void iter(T const *array, size_t lenght, F exec) {
+	for (size_t i = 0; i < lenght; i++)
+		exec(array[i]);
+}
+
+template<typename T>
+void	PrintIter(T const& info)
+{
+	std::cout << info;
+	std::cout << " ";
+}
 #endif

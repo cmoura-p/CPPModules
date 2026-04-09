@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/04 15:23:07 by cmoura-p          #+#    #+#             */
-/*   Updated: 2026/04/04 19:01:51 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2026/04/09 20:22:05 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,6 @@
 #include "A.hpp"
 #include "B.hpp"
 #include "C.hpp"
-#include "D.hpp"
-
 
 Base::~Base(void) {}
 
@@ -32,8 +30,8 @@ Base*	generate(void) {
 }
 
 void	identify(Base* p)       // dynamic_cast por ponteiros usando IF
-{
-    std::cout << "Dynamic cast pointed to by p: ";  
+{                               // o return NULL esta implicito no cast
+    std::cout << "The actual type of the object pointed to by p: ";  
     if (dynamic_cast<A*>(p))
         std::cout << "A\n";
     else if (dynamic_cast<B*>(p))
@@ -46,7 +44,7 @@ void	identify(Base* p)       // dynamic_cast por ponteiros usando IF
 
 void	identify(Base& p)       // dynamic_cast por referencia com try catch
 {                               // aqui o throw esta implicito no dynamic_cast
-    std::cout << "Dynamic cast by reference through p: "; 
+    std::cout << "The actual type of the object referenced by p: "; 
     try
     {
         (void)dynamic_cast<A&>(p);

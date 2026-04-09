@@ -6,12 +6,14 @@
 /*   By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/01 13:18:59 by cmoura-p          #+#    #+#             */
-/*   Updated: 2026/04/02 17:31:01 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2026/04/09 18:13:39 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ScalarConverter.hpp"
 #include <iostream>
+
+// basic casting - string, char, int, float, double
 
 int main(int argc, char **argv)
 {

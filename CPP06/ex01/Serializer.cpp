@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/01 13:07:30 by cmoura-p          #+#    #+#             */
-/*   Updated: 2026/04/04 15:01:46 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2026/04/09 19:59:30 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,8 @@ Serializer& Serializer::operator=(const Serializer &rhs) {
 }
 Serializer::~Serializer() {}
 
-uintptr_t	Serializer::serialize(Data *ptr)    // transformar um objeto em uma forma de representacao numerica 
-{                                               // que pode ser armazenada ou transmitida.
+uintptr_t	Serializer::serialize(Data *ptr)    // cria uma representacao numerica de um objeto
+{                                               // para que possa ser armazenada ou transmitida.
 	return (reinterpret_cast<uintptr_t>(ptr));  // recebe um ponteiro e devolve um "raw" tipo uintptr_t
 }
 
