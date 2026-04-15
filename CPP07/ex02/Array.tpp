@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/12 17:27:42 by cmoura-p          #+#    #+#             */
-/*   Updated: 2026/04/12 20:30:02 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2026/04/13 12:48:42 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,16 +45,16 @@ Array<T>::~Array() {
 
 template <typename T>
 T& Array<T>::operator[](unsigned int index) {				// obs T&
-    if (index >= this->_size)
+    if (index >= _size)
         throw std::out_of_range("Index is out of range");
-    return this->_data[index];				// estou retornando referencia
+    return _data[index];				// estou retornando referencia
 }
 
 template <typename T>
 const T& Array<T>::operator[](unsigned int index) const {	// obs T&
-    if (index >= this->_size)
+    if (index >= _size)
     	throw std::out_of_range("Index is out of range");
-    return this->_data[index];				// estou retornando referencia
+    return _data[index];				// estou retornando referencia
 }
 
 template <typename T>

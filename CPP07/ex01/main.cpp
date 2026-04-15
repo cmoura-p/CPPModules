@@ -8,7 +8,7 @@ int main(void)
 	int	arr3[] = {7, 8, 1964};
 	iter(arr1, 3, PrintIter<std::string>);
 	std::cout << std::endl;
-	iter(arr3, 3, Print42<int>);
+	iter(arr1, 3, Print42<std::string>);
 	std::cout << std::endl;
 
 	std::cout << "\nString Non-Const" << std::endl;
@@ -17,6 +17,7 @@ int main(void)
 
 	std::cout << "\nInteger Non-Const" << std::endl;
 	iter(arr3, 3, PrintIter<int>);
+	iter(arr3, 3, Print42<int>);
 	std::cout << std::endl;
 	return (0);
 }

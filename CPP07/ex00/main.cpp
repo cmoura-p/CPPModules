@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/05 00:09:59 by cmoura-p          #+#    #+#             */
-/*   Updated: 2026/04/09 15:24:00 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2026/04/13 15:23:32 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,5 +29,6 @@ int main( void ) {
 	std::cout << "c = " << c << ", d = " << d << std::endl;
 	std::cout << "min( c, d ) = " << ::min( c, d ) << std::endl;
 	std::cout << "max( c, d ) = " << ::max( c, d ) << std::endl;
+	std::cout << "diferent (c, d) = " << ::dif(c,d) << std::endl;
 	return 0;
 }

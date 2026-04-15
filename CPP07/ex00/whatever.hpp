@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   whatever.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
+/*   By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/05 00:40:28 by cmoura-p          #+#    #+#             */
-/*   Updated: 2026/04/06 22:00:53 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2026/04/13 15:26:19 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,11 @@ T max(const T &a, const T &b) {
 template <typename T>
 T min(const T &a, const T &b) {
 	return (a < b ? a : b);
+}
+
+template <typename T>
+T dif(const T &a, const T &b) {
+	return (a != b ? "YES" : "NO");
 }
 
 template <typename T>

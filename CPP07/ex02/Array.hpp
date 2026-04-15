@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/09 15:58:17 by cmoura-p          #+#    #+#             */
-/*   Updated: 2026/04/12 20:25:07 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2026/04/13 15:49:28 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,23 +17,23 @@
 
 template <typename T>
 class Array {
-private:
-    T*              _data;
-    unsigned int    _size;
+    private:
+        T*              _data;
+        unsigned int    _size;
 
-public:
-    Array();
-    Array(unsigned int n);
+    public:
+        Array();
+        Array(unsigned int n);
 
-    Array(Array const& other);
-    Array& operator=(Array const& rhs);
+        Array(Array const& other);
+        Array& operator=(Array const& rhs);
 
-    ~Array();
+        ~Array();
 
-    T& operator[](unsigned int index);
-    const T& operator[](unsigned int index) const;
+        T& operator[](unsigned int index);
+        const T& operator[](unsigned int index) const;
 
-    unsigned int size() const;
+        unsigned int size() const;
 };
 
 #include "Array.tpp"
