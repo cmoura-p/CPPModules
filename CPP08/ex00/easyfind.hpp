@@ -3,20 +3,44 @@
 /*                                                        :::      ::::::::   */
 /*   easyfind.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+        */
+/*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 17:30:20 by cmoura-p          #+#    #+#             */
-/*   Updated: 2026/04/15 19:54:59 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2026/04/16 12:42:26 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef EASYFIND_HPP
 #define EASYFIND_HPP
 
+#include <stdexcept>
+
 template <typename T>
-T easyFind(T a, int b) {
-	
+typename T::iterator easyfind(T& container, int value) {
+	typename T::iterator it = container.begin();
+
+	while (it != container.end())
+	{
+		if (*it == value)
+			return (it);
+		++it;
+	}
+
+	throw std::out_of_range("value not found");
 }
+
+/*
+
+#include <algorithm> (precisa se for usar o find)
+
+template <typename T>
+typename T::iterator easyfind(T& container, int value) {
+	typename T::iterator it = std::find(container.begin(), container.end(), value);
+	if (it != container.end())
+		return it;
+	throw std::out_of_range("Value not found");
+
+*/
 
 #endif
 
@@ -28,7 +52,7 @@ T easyFind(T a, int b) {
         std::set → conjunto ordenado
 
     Iterators - Nao eh indice,eh uma abstracao de ponteiro
-                Representa uma posicao dentro de um container
-    
-    Algorithms  
+                um objeto que representa uma posicao dentro de um container
+
+    Algorithms - Sao funções genéricas que operam sobre ranges de iterators
 */
