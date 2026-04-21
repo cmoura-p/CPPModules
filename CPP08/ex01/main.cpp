@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
+/*   By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/20 10:56:29 by cmoura-p          #+#    #+#             */
-/*   Updated: 2026/04/20 15:07:51 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2026/04/20 17:58:47 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,33 +18,38 @@ int	main(void)
 {
 	try
 	{
-		std::cout << "[SIMPLE TEST]\n" << std::endl;
+		std::cout << "\n1st Test-Basics\n" << std::endl;
+		std::cout << "---------\n" << std::endl;
 
-		Span sp = Span(5);
+		Span basics = Span(7);
 
-		sp.addNumber(6);
-		sp.addNumber(3);
-		sp.addNumber(17);
-		sp.addNumber(9);
-		sp.addNumber(11);
+		basics.addNumber(16);	// 6-9-11-16-17-42-62
+		basics.addNumber(62);
+		basics.addNumber(6);	// 62-6
+		basics.addNumber(42);
+		basics.addNumber(17);
+		basics.addNumber(9);
+		basics.addNumber(11);
 
-		std::cout << sp.shortestSpan() << std::endl;
-		std::cout << sp.longestSpan() << std::endl;
+		std::cout << basics.shortestSpan() << std::endl;
+		std::cout << basics.longestSpan() << std::endl;
 	}
 	catch(std::exception const& e)
 	{
 		std::cout << e.what() << '\n';
 	}
+	
 	try
 	{
-		std::cout << "\n[OVERFLOW TEST]\n" << std::endl;
+		std::cout << "\n2nd Test-Overflow\n" << std::endl;
+		std::cout << "---------\n" << std::endl;
+		
+		Span Overflow(3);
 
-		Span sp(3);
-
-		sp.addNumber(6);
-		sp.addNumber(3);
-		sp.addNumber(17);
-		sp.addNumber(9);
+		Overflow.addNumber(6);
+		Overflow.addNumber(3);
+		Overflow.addNumber(17);
+		Overflow.addNumber(9);
 	}
 	catch(std::exception const& e)
 	{
@@ -52,14 +57,15 @@ int	main(void)
 	}
 	try
 	{
-		std::cout << "\n[NOT ENOUGH VALUES TEST]\n" << std::endl;
+		std::cout << "\n3rd Test-one number\n" << std::endl;
+		std::cout << "---------\n" << std::endl;
+		
+		Span number(3);
 
-		Span sp(3);
+		number.addNumber(7);
 
-		sp.addNumber(6);
-
-		std::cout << sp.shortestSpan() << std::endl;
-		std::cout << sp.longestSpan() << std::endl;
+		std::cout << number.shortestSpan() << std::endl;
+		std::cout << number.longestSpan() << std::endl;
 	}
 	catch(std::exception const& e)
 	{
@@ -67,8 +73,9 @@ int	main(void)
 	}
 	try
 	{
-		std::cout << "\n[STRESS TEST - KNOWN VALUES]\n" << std::endl;
-
+		std::cout << "\n4th Test-10000 values\n" << std::endl;
+		std::cout << "---------\n" << std::endl;
+		
 		Span sp(10000);
 
 		for (int i = 0; i < 10000; i++)
@@ -86,36 +93,39 @@ int	main(void)
 
  	try
 	{
-		std::cout << "\n[STRESS TEST - VECTOR]\n" << std::endl;
-
+		std::cout << "\n5th Test-Range VECTOR\n" << std::endl;
+		std::cout << "---------\n" << std::endl;
+		
 		int const N = 10000;
 		std::vector<int> tmp(N);
 		std::generate(tmp.begin(), tmp.end(), std::rand);
 
-		Span sp(N);
-		sp.addNumber(tmp.begin(), tmp.end());
+		Span rv(N);
+		rv.addNumber(tmp.begin(), tmp.end());
 
-		std::cout << sp.shortestSpan() << std::endl;
-		std::cout << sp.longestSpan() << std::endl;
+		std::cout << rv.shortestSpan() << std::endl;
+		std::cout << rv.longestSpan() << std::endl;
 	}
 	catch(std::exception const& e)
 	{
 		std::cout << "Error: " << e.what() << '\n';
 	}
+	
     try
     {
-        std::cout << "\n[STRESS TEST - LIST]\n" << std::endl;
-
+        std::cout << "\n6th Test-Range LIST]\n" << std::endl;
+		std::cout << "---------\n" << std::endl;
+		
         const int N = 10000;
         std::list<int> tmp;
         for (int i = 0; i < N; ++i)
             tmp.push_back(i * 2);
 
-        Span sp(N);
-        sp.addNumber(tmp.begin(), tmp.end());
+        Span rl(N);
+        rl.addNumber(tmp.begin(), tmp.end());
 
-        std::cout << sp.shortestSpan() << std::endl;
-        std::cout << sp.longestSpan()  << std::endl;
+        std::cout << rl.shortestSpan() << std::endl;
+        std::cout << rl.longestSpan()  << std::endl;
     }
     catch(std::exception const& e)
     {

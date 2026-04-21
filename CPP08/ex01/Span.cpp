@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Span.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
+/*   By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/20 09:30:30 by cmoura-p          #+#    #+#             */
-/*   Updated: 2026/04/20 15:09:00 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2026/04/20 17:36:21 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ void Span::addNumber(int num) {
 int	Span::shortestSpan() const {
 
 	if (_spanList.size() < 2)
-		throw std::logic_error("Not enough member on the Span list");
+		throw std::logic_error("Not enough members on the Span list");
 
 	std::vector<int> tmp_spanList = _spanList;
 	std::sort(tmp_spanList.begin(), tmp_spanList.end());
@@ -51,7 +51,7 @@ int	Span::shortestSpan() const {
 int	Span::longestSpan() const {
 
 	if (_spanList.size() < 2)
-		throw std::logic_error("Not enough member on the Span list");
+		throw std::logic_error("Not enough members on the Span list");
 
 	int max = *std::max_element(_spanList.begin(), _spanList.end());
 	int min = *std::min_element(_spanList.begin(), _spanList.end());

@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   Span.hpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
+/*   By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/20 08:53:57 by cmoura-p          #+#    #+#             */
-/*   Updated: 2026/04/20 15:10:17 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2026/04/20 16:49:22 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef SPAM_HPP
+#ifndef SPAN_HPP
 #define SPAN_HPP
 
 #include <vector>
@@ -33,15 +33,15 @@ public:
 	int		longestSpan()const;
 
 	template <typename I>
-	void addNumber(I first, I last)
-	{
-		size_t count = std::distance(first, last);
+		void addNumber(I first, I last)
+		{
+			size_t count = std::distance(first, last);
 
-		if (_spanList.size() + count > _maxSize)
-			throw std::logic_error("Span list is full");
+			if (_spanList.size() + count > _maxSize)
+				throw std::logic_error("Span list is full");
 
-		_spanList.insert(_spanList.end(), first, last);
-	}
+			_spanList.insert(_spanList.end(), first, last);
+		}
 };
 
 #endif
