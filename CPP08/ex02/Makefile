@@ -6,11 +6,11 @@
 #    By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/20 18:00:42 by cmoura-p          #+#    #+#              #
-#    Updated: 2026/04/20 18:16:15 by cmoura-p         ###   ########.fr        #
+#    Updated: 2026/04/25 20:38:19 by cmoura-p         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = mutantStack
+NAME = MutantStack
 
 COO = c++ -g
 COOFLAGS = -Wall -Wextra -Werror -std=c++98
