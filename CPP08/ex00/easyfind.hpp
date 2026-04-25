@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 17:30:20 by cmoura-p          #+#    #+#             */
-/*   Updated: 2026/04/16 12:42:26 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2026/04/23 10:45:26 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,8 @@ typename T::iterator easyfind(T& container, int value) {
         std::deque → tipo híbrido
         std::map → árvore (chave → valor)
         std::set → conjunto ordenado
+	Container adapter (nao eh completo)
+		std::stack → pilha
 
     Iterators - Nao eh indice,eh uma abstracao de ponteiro
                 um objeto que representa uma posicao dentro de um container

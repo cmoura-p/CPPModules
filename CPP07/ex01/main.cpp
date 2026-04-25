@@ -1,6 +1,6 @@
 #include "iter.hpp"
 
-int main(void) 
+int main(void)
 {
 	std::cout << "String Const" << std::endl;
 	std::string const arr1[3] = {"Testing", "ITER", "Const"};

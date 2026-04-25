@@ -4,16 +4,16 @@
 #include <cstring>
 #include <iostream>
 
-template <typename T , typename F>
+/* template <typename T , typename F>
 void iter(T *array, size_t lenght, F exec) {
 	for (size_t i = 0; i < lenght; i++)
 		exec(array[i]);
 }
-
-template <typename T> //, typename F>
-void iter(T const *array, size_t lenght, void (*ex)(T const &)) { //F exec) {
+ */
+template <typename T, typename F>
+void iter(T const *array, size_t lenght, F exec) {
 	for (size_t i = 0; i < lenght; i++)
-		ex(array[i]);
+		exec(array[i]);
 }
 
 template<typename T>

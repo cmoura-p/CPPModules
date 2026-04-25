@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+        */
+/*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/20 10:56:29 by cmoura-p          #+#    #+#             */
-/*   Updated: 2026/04/20 17:58:47 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2026/04/23 15:34:37 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,12 +38,12 @@ int	main(void)
 	{
 		std::cout << e.what() << '\n';
 	}
-	
+
 	try
 	{
 		std::cout << "\n2nd Test-Overflow\n" << std::endl;
 		std::cout << "---------\n" << std::endl;
-		
+
 		Span Overflow(3);
 
 		Overflow.addNumber(6);
@@ -55,11 +55,12 @@ int	main(void)
 	{
 		std::cout << "Error: " << e.what() << '\n';
 	}
+
 	try
 	{
 		std::cout << "\n3rd Test-one number\n" << std::endl;
 		std::cout << "---------\n" << std::endl;
-		
+
 		Span number(3);
 
 		number.addNumber(7);
@@ -71,11 +72,12 @@ int	main(void)
 	{
 		std::cout << "Error: " << e.what() << '\n';
 	}
+	
 	try
 	{
 		std::cout << "\n4th Test-10000 values\n" << std::endl;
 		std::cout << "---------\n" << std::endl;
-		
+
 		Span sp(10000);
 
 		for (int i = 0; i < 10000; i++)
@@ -95,7 +97,7 @@ int	main(void)
 	{
 		std::cout << "\n5th Test-Range VECTOR\n" << std::endl;
 		std::cout << "---------\n" << std::endl;
-		
+
 		int const N = 10000;
 		std::vector<int> tmp(N);
 		std::generate(tmp.begin(), tmp.end(), std::rand);
@@ -110,12 +112,12 @@ int	main(void)
 	{
 		std::cout << "Error: " << e.what() << '\n';
 	}
-	
+
     try
     {
         std::cout << "\n6th Test-Range LIST]\n" << std::endl;
 		std::cout << "---------\n" << std::endl;
-		
+
         const int N = 10000;
         std::list<int> tmp;
         for (int i = 0; i < N; ++i)
