@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   easyfind.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
+/*   By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 17:30:20 by cmoura-p          #+#    #+#             */
-/*   Updated: 2026/04/23 10:45:26 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2026/05/11 15:49:19 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ typename T::iterator easyfind(T& container, int value) {
 
 	throw std::out_of_range("value not found");
 }
+#endif
 
 /*
 
@@ -42,7 +43,6 @@ typename T::iterator easyfind(T& container, int value) {
 
 */
 
-#endif
 
 /*  Containers - estrutura de dados com comportamento definido
         std::vector → array dinâmico

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
+/*   By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/20 10:56:29 by cmoura-p          #+#    #+#             */
-/*   Updated: 2026/04/23 15:34:37 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2026/05/11 16:17:48 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,7 +115,7 @@ int	main(void)
 
     try
     {
-        std::cout << "\n6th Test-Range LIST]\n" << std::endl;
+        std::cout << "\n6th Test-Range LIST\n" << std::endl;
 		std::cout << "---------\n" << std::endl;
 
         const int N = 10000;

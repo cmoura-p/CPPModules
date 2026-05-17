@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
+/*   By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 17:30:06 by cmoura-p          #+#    #+#             */
-/*   Updated: 2026/04/16 12:46:13 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2026/05/11 15:53:47 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int main()
 
     try
     {
-        std::vector<int>::iterator it = easyfind(v, 5);
+        std::vector<int>::iterator it = easyfind(v, 20);
         std::cout << "Found in vector: " << *it << std::endl;
     }
     catch (const std::exception& e)
@@ -43,7 +43,7 @@ int main()
 
     try
     {
-        std::list<int>::iterator it = easyfind(l, 20);
+        std::list<int>::iterator it = easyfind(l, 300);
         std::cout << "Found in list: " << *it << std::endl;
     }
     catch (const std::exception& e)
