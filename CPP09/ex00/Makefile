@@ -6,11 +6,11 @@
 #    By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/01 13:19:39 by cmoura-p          #+#    #+#              #
-#    Updated: 2026/05/16 15:25:14 by cmoura-p         ###   ########.fr        #
+#    Updated: 2026/05/20 15:46:45 by cmoura-p         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = BitcoinExchange
+NAME = btc
 
 COO = c++ -g
 COOFLAGS = -Wall -Wextra -Werror -std=c++98
