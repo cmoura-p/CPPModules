@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   BitcoinExchange.cpp                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
+/*   By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/16 15:26:20 by cmoura-p          #+#    #+#             */
-/*   Updated: 2026/05/21 09:04:38 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2026/05/21 10:59:21 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -153,7 +153,6 @@ bool BitcoinExchange::valid_date(std::string date) {
 }
 
 bool BitcoinExchange::valid_value(const std::string number) {
-// bool BitcoinExchange::valid_value(const std::string& number) {
 	char* end;
 
 	double num = std::strtod(number.c_str(), &end);
