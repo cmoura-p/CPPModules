@@ -6,13 +6,14 @@
 /*   By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 11:08:01 by cmoura-p          #+#    #+#             */
-/*   Updated: 2026/05/21 14:45:14 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2026/05/23 19:00:58 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PMERGEME_HPP
 #define PMERGEME_HPP
 
+#include "PmergeMe.tpp"
 #include <iostream>
 #include <climits>
 #include <cstdlib>
@@ -23,7 +24,9 @@ class PmergeMe {
     private:
         std::vector<int> _vec;
         std::deque<int> _deq;
-        
+
+        template <typename Container>
+        void fordJohnson(Container &c);        
     public:
         PmergeMe();
         PmergeMe (const PmergeMe &other);
@@ -32,8 +35,6 @@ class PmergeMe {
         ~PmergeMe();
         
         void run();
-        void sortVector();
-        void sortDeque();
 };
 
 std::vector<int> parseInput(int argc, char **argv);

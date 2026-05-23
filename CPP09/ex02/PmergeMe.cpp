@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 11:08:14 by cmoura-p          #+#    #+#             */
-/*   Updated: 2026/05/21 14:23:00 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2026/05/23 18:58:37 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,16 +32,9 @@ PmergeMe::PmergeMe(const std::vector<int> &input){
 PmergeMe::~PmergeMe() {}
 
 void PmergeMe::run() {
-    sortVector();
-    sortDeque();
-}
-
-void sortVector() {
     
-}
-
-void sortDeque() {
-    
+    fordJohnson(_vec);
+    fordJohnson(_deq);
 }
 
 std::vector<int> parseInput(int argc, char **argv) {
