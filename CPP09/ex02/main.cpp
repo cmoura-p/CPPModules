@@ -6,21 +6,27 @@
 /*   By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 11:07:37 by cmoura-p          #+#    #+#             */
-/*   Updated: 2026/05/21 14:19:07 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2026/05/24 18:45:12 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "PmergeMe.hpp"
 
+// TODO conferir o subject para um parametro
 int main(int argc, char **argv) {
     if (argc <= 2) {
-        std::cout << "Not enougth parameters";
+        std::cerr << "Not enougth parameters\n";
         return 1;
     }
     
-    std::vector<int> input = parseInput(argc, argv);
+    try {
+        std::vector<int> input = parseInput(argc, argv);
+        PmergeMe sorter(input);
+        sorter.run();   
+    }
     
-    PmergeMe sorter(input);
-    
-    sorter.run();
+    catch (const std::exception &e) {
+        std::cerr << e.what() << std::endl;
+    }
+    return 0;
 }
