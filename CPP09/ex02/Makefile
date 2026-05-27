@@ -6,13 +6,13 @@
 #    By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/01 13:19:39 by cmoura-p          #+#    #+#              #
-#    Updated: 2026/05/21 11:07:21 by cmoura-p         ###   ########.fr        #
+#    Updated: 2026/05/27 16:55:36 by cmoura-p         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = PmergeMe
 
-COO = c++ -g
+COO = c++ -g -O0
 COOFLAGS = -Wall -Wextra -Werror -std=c++98
 
 SRC = 	main.cpp PmergeMe.cpp

@@ -3,17 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   PmergeMe.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
+/*   By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 11:08:01 by cmoura-p          #+#    #+#             */
-/*   Updated: 2026/05/26 21:01:12 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2026/05/27 17:20:14 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PMERGEME_HPP
 #define PMERGEME_HPP
 
-// #include "PmergeMe.tpp"
 #include <iostream>
 #include <climits>
 #include <cstdlib>
@@ -27,6 +26,8 @@ class PmergeMe {
 
         void fjVector(std::vector<int> &vec);
 		void fjDeque(std::deque<int> &deq);
+        void printContainer(bool flag);
+        void printTimingResults();
 
     public:
         PmergeMe();
@@ -34,12 +35,17 @@ class PmergeMe {
         PmergeMe& operator=(const PmergeMe &rhs);
         PmergeMe (const std::vector<int> &input);
         ~PmergeMe();
-
+        
         void run();
+        std::vector<size_t>	orderByJacobsthal(size_t n) const;
 };
 
 std::vector<int> parseInput(int argc, char **argv);
-std::vector<std::pair<int, int> > createPairs(const std::vector<int> &vec);
-void printPair(std::vector<std::pair<int, int> > vec);
+
 
 #endif
+
+// Before: 3 5 9 7 4
+// After: 3 4 5 7 9
+// Time to process a range of 5 elements with std::[..] : 0.00031 us
+// Time to process a range of 5 elements with std::[..] : 0.00014 us
