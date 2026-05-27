@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   PmergeMe.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+        */
+/*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 11:08:01 by cmoura-p          #+#    #+#             */
-/*   Updated: 2026/05/24 19:06:19 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2026/05/26 21:01:12 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,17 +23,18 @@
 class PmergeMe {
     private:
         std::vector<int> _vec;
-//        std::deque<int> _deq;
+        std::deque<int> _deq;
 
-        void fordJohnson(std::vector<std::pair<int, int> > vec);
-  
+        void fjVector(std::vector<int> &vec);
+		void fjDeque(std::deque<int> &deq);
+
     public:
         PmergeMe();
         PmergeMe (const PmergeMe &other);
         PmergeMe& operator=(const PmergeMe &rhs);
         PmergeMe (const std::vector<int> &input);
         ~PmergeMe();
-        
+
         void run();
 };
 
