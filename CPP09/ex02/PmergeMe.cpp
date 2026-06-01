@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 11:08:14 by cmoura-p          #+#    #+#             */
-/*   Updated: 2026/05/27 18:20:45 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2026/05/30 16:12:22 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,12 +50,11 @@ void PmergeMe::run() {
             / CLOCKS_PER_SEC * 1000000;
 	double	dequeTime = static_cast<double>(endTimingD - startTimingD)
             / CLOCKS_PER_SEC * 1000000;
-    
-    std::cout << std::endl;
+
     std::cout << "Time to process a range of " << _vec.size() << 
-            " elements with std::vector<int> : " << vectorTime << " us" << std::endl;
+                " elements with std::vector<int> : " << vectorTime << " us" << std::endl;
     std::cout << "Time to process a range of " << _vec.size() << 
-            " elements with std::deque<int> : " << dequeTime << " us" << std::endl;
+                " elements with std::deque<int> : " << dequeTime << " us" << std::endl;
 }
 
 void PmergeMe::fjVector(std::vector<int> &vec) {
@@ -192,7 +191,6 @@ std::vector<size_t>	PmergeMe::orderByJacobsthal(size_t n) const
 }
 
 void PmergeMe::printContainer(bool after) {
-    std::cout << std::endl;
     if (after)
         std::cout << "After: ";
     else
@@ -200,6 +198,7 @@ void PmergeMe::printContainer(bool after) {
         
     for (size_t i = 0; i < _vec.size(); i++)
         std::cout << _vec[i] << ' ';
+    std::cout << std::endl;
 }
         
 std::vector<int> parseInput(int argc, char **argv) {
