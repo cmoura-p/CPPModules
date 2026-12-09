@@ -62,10 +62,13 @@ void Harl::filter(std::string level)
 	switch (code){
 		case 0:
 			(this->*functions[0])();
+		    // fall through
 		case 1:
 			(this->*functions[1])();
+		    // fall through
 		case 2:
 			(this->*functions[2])();
+		    // fall through
 		case 3:
 			(this->*functions[3])();
 			break;
