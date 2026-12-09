@@ -1,3 +1,64 @@
-.vscode
-.git
-./Estudos/
+# IDE configuration
+.vscode/
+.idea/
+
+# Compilation artifacts
+*.o
+*.a
+*.out
+*.d
+obj/
+objs/
+
+# 42 subjects
+*subject*.pdf
+
+# Personal study files
+/estudos/
+/Estudos/
+
+# CPP00
+**/ex*/megaphone
+**/ex*/phonebook
+
+# CPP01
+**/ex*/Zombie
+**/ex*/brain
+**/ex*/main
+**/ex*/harlFilter
+
+# CPP02
+**/ex*/Fixed
+**/ex*/overloadop
+**/ex*/point
+
+# CPP03
+**/ex*/ClapTrap
+**/ex*/ScavTrap
+**/ex*/FragTrap
+
+# CPP04
+**/ex*/Animal
+
+# CPP05
+**/ex*/Bureaucrat
+
+# CPP06
+**/ex*/convert
+**/ex*/serializer
+**/ex*/realType
+
+# CPP07
+**/ex*/whatever
+**/ex*/iter
+**/ex*/Array
+
+# CPP08
+**/ex*/easyfind
+**/ex*/span
+**/ex*/MutantStack
+
+# CPP09
+**/ex*/btc
+**/ex*/RPN
+**/ex*/PmergeMe
